@@ -7,24 +7,29 @@ import ThemedImage from '@theme/ThemedImage'
 import useBaseUrl from '@docusaurus/useBaseUrl'
 import loginImg from '/assets/images/installation-amazon-web-services/login-appliance-manager.png'
 
-This page is for administrators who deploy Device42 on Amazon Web Services (AWS). It covers the two installation options (the AWS Marketplace and a shared AMI), the first login, and AWS-specific administration. An Amazon Machine Image (AMI) is the template that AWS copies to create a new EC2 instance.
+This page shows administrators how to deploy Device42 on Amazon Web Services (AWS). It covers the installation and the administration tasks that are specific to AWS.
 
-The Device42 AWS offering is an EC2 instance that runs the Device42 Main Appliance (MA) and its Appliance Manager (AM). The Remote Collector (RC) runs on a separate EC2 instance and connects to the MA. A security group controls who can connect to the MA.
+A Device42 deployment on AWS has two EC2 instances (virtual machines):
+
+- **Main Appliance (MA):** Runs Device42 and stores your data.
+- **Remote Collector (RC):** Runs the discovery jobs and sends the data to the MA.
+
+A security group, which is the AWS firewall, controls who can connect to each instance.
+
+![Device42 on AWS architecture](/assets/images/installation-amazon-web-services/aws-architecture.svg)
 
 The MA has three interfaces, and each one uses a different port:
 
 - **Device42 web UI** on port `443`: Where you use Device42.
-- **Appliance Manager** on port `4343`: A separate web interface for maintenance, such as backups, updates, and certificates. Port `4242` is the HTTP port of the AM and redirects to port `4343`.
+- **Appliance Manager (AM)** on port `4343`: A separate web interface for maintenance, such as backups, updates, and certificates. Port `4242` is the HTTP port of the AM and redirects to port `4343`.
 - **Appliance console** on port `404`: A text menu that you open over SSH. It is not the Appliance Manager.
-
-![Device42 on AWS architecture](/assets/images/installation-amazon-web-services/aws-architecture.svg)
 
 ## Installation Overview
 
-You can deploy the Device42 MA on AWS in two ways:
+You launch each instance from an Amazon Machine Image (AMI), which is the template that AWS copies to create a new EC2 instance. You can get the Device42 AMI in two ways:
 
-- **AWS Marketplace:** Subscribe to a Device42 listing and launch the instance from the Marketplace. See [Deploy Device42 From the AWS Marketplace](#deploy-device42-from-the-aws-marketplace).
-- **Shared AMI:** Ask Device42 Support to share the Device42 AMI with your AWS account, then launch it from the EC2 console. See [Deploy Device42 From a Shared AMI](#deploy-device42-from-a-shared-ami).
+- **AWS Marketplace:** Subscribe to a Device42 listing and launch the instance from the Marketplace. Use this option for most deployments. You don't need a support ticket, and the launch page sets up the Device42 ports for you. See [Deploy Device42 From the AWS Marketplace](#deploy-device42-from-the-aws-marketplace).
+- **Shared AMI:** Ask Device42 Support to share the Device42 AMI with your AWS account, then launch it from the EC2 console. Use this option if you can't use the AWS Marketplace. See [Deploy Device42 From a Shared AMI](#deploy-device42-from-a-shared-ami).
 
 An installation from the AWS Marketplace has seven stages:
 
@@ -54,9 +59,9 @@ Device42 has two MA listings on the AWS Marketplace:
 - [Device42 BYOL - Discovery & Dependency Mapping](https://aws.amazon.com/marketplace/pp/prodview-qzkkdgvanwjae) uses the Bring Your Own License (BYOL) model. The subscription has no software charge.
 - [Device42 - Discovery & Dependency Mapping - Cloud & Hybrid IT](https://aws.amazon.com/marketplace/pp/prodview-euhyqhqcyug5q) uses usage-based pricing and adds a small hourly software charge. The listing shows the current rate.
 
-With both listings, Amazon bills you for the EC2 instance and its storage. These are usually hourly fees that depend on the instance size you select. Larger instances generally cost more. The Remote Collector runs on a second EC2 instance, which Amazon bills in the same way.
+With both listings, Amazon bills you for the EC2 instance and its storage. The hourly rate depends on the instance size you select. The Remote Collector runs on a second EC2 instance, which Amazon bills in the same way.
 
-Each Device42 AWS offering comes with a preinstalled limited license. To make use of Device42's full capabilities, obtain a more comprehensive license from a Device42 sales representative or business partner.
+Each Device42 AWS offering comes with a preinstalled limited license. To use all Device42 features, get a full license from a Device42 sales representative or business partner.
 
 Refer to the Device42 [Licensing](/administration/licensing.mdx#apply-your-license) page for more information on managing licenses.
 
@@ -101,8 +106,6 @@ The list can change with each release. The **Region** dropdown on the Marketplac
 ![Region dropdown in the Marketplace launch setup](/assets/images/installation-amazon-web-services/marketplace-launch-region.png)
 
 ## Deploy Device42 From the AWS Marketplace
-
-The following steps walk you through subscribing to Device42 on the AWS Marketplace, launching the instance, and connecting to it.
 
 A Marketplace deployment uses the following logins:
 
@@ -154,7 +157,7 @@ The **Purchase confirmation** page shows the agreement details when the subscrip
 
 ### Configure Instance and Communication Settings
 
-Now that your account is subscribed, launch the instance. In this stage you select where the instance runs, how large it is, and which addresses can connect to it.
+In this stage you launch the instance. You select its region and network, its size, and the addresses that can connect to it.
 
 You launch from the Marketplace launch page, which opens from the **Purchase confirmation** page. If you closed that page, open [Manage subscriptions](https://console.aws.amazon.com/marketplace/home#/subscriptions) in the AWS Marketplace console and launch from your Device42 subscription.
 
@@ -261,7 +264,7 @@ The web UI is where you use Device42. Log in to confirm that the application is 
 
 ### Appliance Manager Access: AWS Marketplace Installation
 
-All maintenance operations are performed through the Device42 Appliance Manager (AM). Software updates, Device42 backups and restores, and certificate management are all performed through the AM.
+Use the Device42 Appliance Manager (AM) for maintenance, such as software updates, backups and restores, and certificate management.
 
 1. In your browser, go to `https://Device42_AWS_address:4343`. The browser shows the same certificate warning as for the web UI.
 
@@ -422,9 +425,9 @@ For manual (image-based) AWS installations, you can log in to the AM using the d
 
 ## Instance Access Security
 
-Given the nature of discovery and the inherent access it requires, Device42 does not recommend direct access from unrestricted internet sources. Instead, use VPN connections and security groups to protect access to the Device42 instance. While these requirements will vary from environment to environment, Device42 recommends strict adherence to the principle of least privilege.
+Discovery needs access to your systems, so Device42 does not recommend direct access to the instance from unrestricted internet sources. Use VPN connections and security groups to protect the Device42 instance, and give each source only the access it needs.
 
-For additional visibility, Device42 recommends users enable [AWS CloudTrail](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-getting-started.html) as a security and operational best practice.
+Device42 also recommends that you enable [AWS CloudTrail](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-getting-started.html) to record the activity in your AWS account.
 
 ## Administration of Device42 on AWS
 
@@ -436,7 +439,7 @@ Watch the [How To Update the Device42 Appliance](/how-to-videos/update-device42-
 
 ### Back Up and Restore Device42 Data on AWS
 
-The Device42 backup facilities are accessible through the AM. Backups can be executed immediately. You can download a backup file immediately or schedule automatic saving to an SFTP, NFS, or AWS S3 destination. For S3, go to **Backup/Restore > Amazon S3 Settings** in the AM.
+You back up Device42 in the AM. You can run a backup immediately and download the file, or schedule backups to an SFTP, NFS, or AWS S3 destination. For S3, go to **Backup/Restore > Amazon S3 Settings** in the AM.
 
 ![Amazon S3 backup settings in the Appliance Manager](/assets/images/installation-amazon-web-services/am-backup-s3.png)
 
@@ -444,7 +447,7 @@ For more information on backing up and restoring Device42 data, see the guide to
 
 ### Monitoring and Health Checks for Device42 on AWS
 
-Device42 has a built-in health check that can be polled using your favorite monitoring tool. Device42 offers a preconfigured [Device42 Health Check module for Nagios](https://github.com/device42/Device42-Nagios-Health-Check).
+Device42 has a built-in health check that that a monitoring tool can poll. Device42 offers a preconfigured [Device42 Health Check module for Nagios](https://github.com/device42/Device42-Nagios-Health-Check).
 
 The built-in health check monitors the following:
 
@@ -454,14 +457,15 @@ The built-in health check monitors the following:
 
 ### Configure High Availability for Device42 on AWS
 
-To run Device42 on AWS with High Availability (HA), use the supported Warm HA solution. To configure your deployment to run Warm HA, failover, and (if desired) automatic backups, follow the instructions in the Device42 [Warm HA](/administration/appliance-manager/warm-ha-setup-failover-and-automated-backups.mdx) documentation.
+To run Device42 on AWS with High Availability (HA), use the supported Warm HA solution. To configure Warm HA, failover, and automatic backups, follow the instructions in the Device42 [Warm HA](/administration/appliance-manager/warm-ha-setup-failover-and-automated-backups.mdx) documentation.
 
-The documentation also includes an example configuration that leverages Nagios to automatically initiate a failover of the instance in the event of a failure.
+The documentation also includes an example configuration that uses Nagios to start a failover automatically when the instance fails.
 
 ### AWS Discovery IAM Policy
 
 :::note
-An IAM policy is not needed to simply run Device42 on AWS. You only need one if you want to target your AWS inventory for discovery (to document your AWS deployment in Device42).:::
+An IAM policy is not needed to run Device42 on AWS. You only need one if you want to target your AWS inventory for discovery (to document your AWS deployment in Device42).
+:::
 
 To discover your AWS inventory, give Device42 read-only access to the AWS services you want to discover. This section has a summary of the permissions and a sample policy. The [AWS Autodiscovery](/auto-discovery/cloud-auto-discovery/aws-autodiscovery.mdx#iam-policy-and-endpoints) page has the current example IAM policy with the minimum permissions for each discovered service.
 
