@@ -9,21 +9,21 @@ Install the Device42 Main Appliance on Microsoft Azure using the virtual applian
 
 To install Device42 within your Microsoft Azure environment, you need to:
 
-1. Download the Device42 virtual appliance from the Azure Marketplace.
+1. Get the Device42 virtual appliance from the Azure Marketplace.
 2. Configure the virtual machine with proper resources and set up networking and deployment.
-3. Log in to the Device42 instance using the vmID as the default password and configure the setup.
+3. Log in to the Device42 instance using the `vmId` value as the default password and configure the setup.
 4. Set the time zone and configure NTP.
 
 ## Detailed Installation Steps
 
-As a prerequisite, install the [Azure CLI](https://learn.microsoft.com/en-us/dotnet/azure/install-azure-cli) before starting the virtual machine configuration process.
+As a prerequisite, install the [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli) or use Azure Cloud Shell before starting the virtual machine configuration process.
 
-### Download the Device42 Virtual Appliance
+### Get the Device42 Virtual Appliance
 
-1. Download the [Device42 virtual appliance from the Azure Marketplace](https://azuremarketplace.microsoft.com/en-us/marketplace/apps/device42inc.device42?tab=Overview).
+1. Go to the [Device42 virtual appliance on the Azure Marketplace](https://azuremarketplace.microsoft.com/en-us/marketplace/apps/device42inc.device42?tab=Overview).
 2. Click **Get it now** and log in to your Azure account if necessary.
 
-    ![](/assets/images/azure-d42-virtual-appliance.png)
+    ![Device42 listing in the Azure Marketplace](/assets/images/azure-d42-virtual-appliance.png)
 
 ### Configure the Azure Virtual Machine
 
@@ -44,7 +44,7 @@ The Azure deployment creates the following resources by default:
 
 You can add an ICMP Inbound Allowed rule to ping your Device42 instance.
 
-![](/assets/images/WEB-316_Az-Install-ICMP-page.png)
+![ICMP inbound rule settings in Azure](/assets/images/WEB-316_Az-Install-ICMP-page.png)
 
 You should also be able to access the web GUI by navigating to the public IP address. Make sure your network security groups allow the following inbound ports:
 
@@ -68,7 +68,7 @@ Use the value of  **vmId** as a password with the following default account user
 - The `admin` user to log in to the D42 Main Appliance.
 - The `d42admin` user to log in to the Appliance Manager.
 
-![](/assets/images/WEB-316_Az-Install-Az-shell-2.png)
+![The vmId value in the az vm show output](/assets/images/WEB-316_Az-Install-Az-shell-2.png)
 
 Change the **device42** console user password to something of your own choosing from the console.
 
