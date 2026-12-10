@@ -473,14 +473,14 @@ Because the appliance runs on EC2, you can attach the policy to an IAM role and 
 
 The following permissions are required to support discovery:
 
-<table><tbody><tr><td width="288"><ul><li>AmazonEc2ReadOnly</li><li>AmazonElastiCacheReadOnlyAccess</li></ul></td><td width="288"><ul><li>AmazonRDSReadOnlyAccess</li><li>AmazonS3ReadOnlyAccess</li></ul></td></tr></tbody></table>
+<table><tbody><tr><td width="288"><ul><li>AmazonEC2ReadOnlyAccess</li><li>AmazonElastiCacheReadOnlyAccess</li></ul></td><td width="288"><ul><li>AmazonRDSReadOnlyAccess</li><li>AmazonS3ReadOnlyAccess</li></ul></td></tr></tbody></table>
 
 The following is a sample IAM policy (with minimum appropriate permissions) that allows Device42 to discover and inventory instances running on AWS. You can modify it, but only do so if you understand it:
 
 <details>
   <summary>Click to expand the code block</summary>
 
-```js
+```json
 {
     "Version": "2012-10-17",
     "Statement": [
@@ -536,7 +536,6 @@ The following is a sample IAM policy (with minimum appropriate permissions) that
         },
         {
             "Action": [
-                "cloudwatch:GetMetricStatistics",
                 "logs:DescribeLogStreams",
                 "logs:GetLogEvents"
             ],
