@@ -244,7 +244,7 @@ Individual CI types have parameters - with several being unique to the type - th
    
     ![List of CIs and OS parameters](/assets/images/jira-self-managed/operating-systems-linux-steps.png)
 
-You can create unique and highly-specific filters that include the exact CIs that you want using logical conditionals. Device42 uses general Query Language syntax to define these conditionals. See the [Using Query Language to Filter CI Parameters](#using-query-language-to-filter-ci-parameters) section below.
+You can create unique and highly-specific filters that include the exact CIs that you want using logical conditionals. Device42 uses general Query Language syntax to define these conditionals. See the [Using Query Language to Filter CI Parameters](#use-query-language-to-filter-ci-parameters) section below.
 
 5. Click on the **Save** button. When you scroll up you'll see a notification indicating whether the filter has been successfully saved. 
 
@@ -298,7 +298,7 @@ Create filter templates to use as preset settings for the Device42 Custom Field.
 
    ![Locate D42 filters option](/assets/images/jira-self-managed/device42-filters-in-project.png)
 
-3. Select the custom field that you want apply filters for. For example, the **Device42 Custom Field** that we added in the [Add a Device42 Custom Field](#add-a-device42-custom-field) section.
+3. Select the custom field that you want apply filters for. For example, the **Device42 Custom Field** that we added in the [Custom Fields](#custom-fields) section.
 
    ![Choose custom field](/assets/images/jira-self-managed/choose-custom-field.png)
 
@@ -414,31 +414,31 @@ To give your project the ability to request the next free IP address from Device
 
 1. Edit the workflow that is used to manage the ticket life cycle for the specified issue type in the target project.
 
-![Edit Workflow](/assets/images/1117685725-WF01_edit_workflow.png)
+    ![Edit Workflow](/assets/images/1117685725-WF01_edit_workflow.png)
 
-1. Inside the opened workflow for the edit mode click the transition you want to automate. If you don't have the needed transition or your workflow is not configured the way you like, please follow the guides https://confluence.atlassian.com/adminjiraserver/working-with-workflows-938847362.html and https://confluence.atlassian.com/adminjiraserver/advanced-workflow-configuration-938847443.html
+2. Inside the opened workflow for the edit mode click the transition you want to automate. If you don't have the needed transition or your workflow is not configured the way you like, please follow the guides https://confluence.atlassian.com/adminjiraserver/working-with-workflows-938847362.html and https://confluence.atlassian.com/adminjiraserver/advanced-workflow-configuration-938847443.html
 
-![Edit Transition](/assets/images/3481454388-WF02_edit_transition.png)
+    ![Edit Transition](/assets/images/3481454388-WF02_edit_transition.png)
 
-1. Inside the transition click the "Post Functions" tab and click "Add post function" link. That will open the list of post functions that can be added to the workflow.
+3. Inside the transition click the "Post Functions" tab and click "Add post function" link. That will open the list of post functions that can be added to the workflow.
 
-![Add POST Function](/assets/images/2227388799-WF03_add_postfunction.png)
+    ![Add POST Function](/assets/images/2227388799-WF03_add_postfunction.png)
 
-1. Select the Device42 automation post function and click the "Add" button
+4. Select the Device42 automation post function and click the "Add" button
 
-![Add D42 POST Function](/assets/images/1409581816-WF04_add_device42_postfunction.png)
+    ![Add D42 POST Function](/assets/images/1409581816-WF04_add_device42_postfunction.png)
 
-1. Inside the edition mode for Device42 post function you can select the Device42 custom field that will have the information about the subnet, where the IP address should be acquired (source custom field, required).
+5. Inside the edition mode for Device42 post function you can select the Device42 custom field that will have the information about the subnet, where the IP address should be acquired (source custom field, required).
 
-![Edit POST Function](/assets/images/1170084606-WF33_postfunction_edit.png)
+    ![Edit POST Function](/assets/images/1170084606-WF33_postfunction_edit.png)
 
-1. It is required that the post function is processed in a specific position when configuring the transition. For regular transitions between two statuses, the POST function should be placed between "set issue status" default post function and "Update change history" default post function. By default, the Device42 post function arrives on the second place and nothing should be done.
+6. It is required that the post function is processed in a specific position when configuring the transition. For regular transitions between two statuses, the POST function should be placed between "set issue status" default post function and "Update change history" default post function. By default, the Device42 post function arrives on the second place and nothing should be done.
 
-![Save POST Function](/assets/images/2025155596-WF08_2_device42_postfunction_saved.png)
+    ![Save POST Function](/assets/images/2025155596-WF08_2_device42_postfunction_saved.png)
 
-1. When creating transitions, the behaviour is similar except there is another set of POST functions available. You can use a POST function in a workflow the same way you would any regular transition.
+7. When creating transitions, the behaviour is similar except there is another set of POST functions available. You can use a POST function in a workflow the same way you would any regular transition.
 
-![Create Comment](/assets/images/2359335590-WF09_2_device42_postfunction_create_comment.png)
+    ![Create Comment](/assets/images/2359335590-WF09_2_device42_postfunction_create_comment.png)
 
 ### Post function usage
 
@@ -457,15 +457,15 @@ For the detailed information on condition setup please refer to the https://conf
 1. Edit the workflow as described in sections 1 and 2 for the post functions
 2. Select the "Conditions" configuration tab and click the "Add Condition" button to add the new condition
 
-![Condition Setup](/assets/images/2927132074-WF12_condition setup.png)
+    ![Condition Setup](/assets/images/2927132074-WF12_condition_setup.png)
 
-1. Select the Device42 condition inside the radio button list and click "Add" button
+3. Select the Device42 condition inside the radio button list and click "Add" button
 
-![Condition Add](/assets/images/2267951616-WF13_condition_add.png)
+    ![Condition Add](/assets/images/2267951616-WF13_condition_add.png)
 
-1. Follow the generic setup section to configure the condition
+4. Follow the generic setup section to configure the condition
 
-![Condition Configure](/assets/images/4095363315-WF14_2_condition_configure.png)
+    ![Condition Configure](/assets/images/4095363315-WF14_2_condition_configure.png)
 
 ### Validator specific setup
 
@@ -474,15 +474,15 @@ For the detailed information on validator setup please refer to the https://conf
 1. Edit the workflow as described in sections 1 and 2 for the post functions
 2. Select the "Validators" configuration tab and click the "Add Validator" button to add the new validator
 
-![Validator Setup](/assets/images/2172437505-WF15_validator_setup.png)
+    ![Validator Setup](/assets/images/2172437505-WF15_validator_setup.png)
 
-1. Select the Device42 validator inside the radio button list and click "Add" button
+3. Select the Device42 validator inside the radio button list and click "Add" button
 
-![Validator Add](/assets/images/3184583012-WF16_validator_add.png)
+    ![Validator Add](/assets/images/3184583012-WF16_validator_add.png)
 
-1. Follow the generic setup section to configure the validator
+4. Follow the generic setup section to configure the validator
 
-![Validator Configuration](/assets/images/1757711833-WF17_2_validator_configure.png)
+    ![Validator Configuration](/assets/images/1757711833-WF17_2_validator_configure.png)
 
 ### Condition / Validator Generic Setting
 
@@ -576,19 +576,19 @@ You can use Device42 Custom Fields on Jira Software boards.
 
 1. If you do not have a Jira Software board you can create the new one
 
-![Create new board](/assets/images/3040618229-057_create_scrum_board.png)
+    ![Create new board](/assets/images/3040618229-057_create_scrum_board.png)
 
-1. You can configure the created or the existing board to add the Device42 Custom Fields to the Jira Software screens
+2. You can configure the created or the existing board to add the Device42 Custom Fields to the Jira Software screens
 
-![Configure new board](/assets/images/3935915411-22_configure_board.png)
+    ![Configure new board](/assets/images/3935915411-22_configure_board.png)
 
-1. Inside the Board Configuration screen you can add Device42 Custom Fields to the Backlog card view, Sprint card view (see Card Layout) or to the Issue Details View (see Issue Detail View)
+3. Inside the Board Configuration screen you can add Device42 Custom Fields to the Backlog card view, Sprint card view (see Card Layout) or to the Issue Details View (see Issue Detail View)
 
-![Configure layout](/assets/images/742893161-061_configure_board_layout.png) ![Configure Board Card](/assets/images/1033093203-062_configure_board_card_view.png)
+    ![Configure layout](/assets/images/742893161-061_configure_board_layout.png) ![Configure Board Card](/assets/images/1033093203-062_configure_board_card_view.png)
 
-1. As the result you will be able to see the Device42 fields inside the Jira Software board
+4. As the result you will be able to see the Device42 fields inside the Jira Software board
 
-![Board Backlog](/assets/images/1890783835-063_board_backlog.png) ![Backlog Details](/assets/images/3685061117-064_board_backlog_detailed.png) ![Sprint View](/assets/images/2420431951-066_board_sprint_view.png)
+    ![Board Backlog](/assets/images/1890783835-063_board_backlog.png) ![Backlog Details](/assets/images/3685061117-064_board_backlog_detailed.png) ![Sprint View](/assets/images/2420431951-066_board_sprint_view.png)
 
 ### Jira Customer Portal support
 
