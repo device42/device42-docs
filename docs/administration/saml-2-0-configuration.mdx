@@ -51,8 +51,8 @@ Copy the metadata URL from the endpoints.
 
 If you receive a time synchronization error, run the following command in PowerShell:
 
-```bash
-Set-ADFSRelyingPartyTrust -TargetIdentifier "" -NotBeforeSkew 5
+```powershell
+Set-ADFSRelyingPartyTrust -TargetIdentifier "https://<device42-url>/saml2_auth/acs/" -NotBeforeSkew 5
 ```
 
 ## Configure Microsoft Entra ID
@@ -73,7 +73,7 @@ Set-ADFSRelyingPartyTrust -TargetIdentifier "" -NotBeforeSkew 5
 
     ![](/assets/images/image4.png)
 
-5. In the **SAML 2.0 Settings** of the Appliance Manager, enter `username` or another appropriate SAML attribute in the **Username field**. Unless you have signed responses configured on the Microsoft Entra ID provider side, leave the **Require signed response** box unchecked — otherwise, you'll get an unavailable page error.
+5. In the **SAML/SSO Settings** of the Appliance Manager, enter `username` or another appropriate SAML attribute in the **Username field**. Unless you have signed responses configured on the Microsoft Entra ID provider side, leave the **Require signed response** box unchecked — otherwise, you'll get an unavailable page error.
 
     Azure's built-in claims like `emailaddress` may not work with Device42, even though they appear in the Azure interface, because the built-in claim uses a namespace URI format. To resolve this, create a new claim for `emailaddress` in your Microsoft Entra ID enterprise app, map the claim to the user attribute, and use the custom claim name in the Device42 SAML **Username field**.
 
@@ -176,7 +176,7 @@ The SAML2 app is now created and ready to integrate with Device42.
 
 ### Configure the Device42 Appliance Manager
 
-Log in to the Device42 Appliance Manager at `https://<device42-address>:4343`, go to **SAML/SSO Settings**, and paste the **Metadata auto conf url** you copied above.
+Log in to the Device42 Appliance Manager at `https://<device42-address>:4343`, go to **Global Settings > SAML/SSO Settings**, and paste the **Metadata auto conf url** you copied above.
 
 ![](/assets/images/onelogin-enable-saml.png)
 
@@ -217,7 +217,7 @@ The user can now log in to Device42 using their OneLogin account.
 
 ## Configure the Device42 Appliance Manager
 
-Log in to the Device42 Appliance Manager at `https://<device42-address>:4343`, go to **SAML 2.0 Settings**, and set the **Metadata auto conf url** you obtained from your identity provider. Set the **Username field** to match the value saved in your SAML configuration.
+Log in to the Device42 Appliance Manager at `https://<device42-address>:4343`, go to **Global Settings > SAML/SSO Settings**, and set the **Metadata auto conf url** you obtained from your identity provider. Set the **Username field** to match the value saved in your SAML configuration.
 
 ![](/assets/images/onelogin-enable-saml.png)
 

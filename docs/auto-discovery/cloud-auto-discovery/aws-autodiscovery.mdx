@@ -152,13 +152,13 @@ Device42 adds the new AWS Role to the roles list; it will also appear in the Ava
 
 The following steps are required if you are looking to leverage the AWS switch (Assume) Role on the API calls to scan other AWS accounts.
 
-**From the Main Account:**
+**From each account to be discovered:**
 
   - Create a role within IAM using the **Another AWS Account** option.
-  - Enter the **Account ID** and select the **Require External ID** option. MFA is not required at this time.
+  - Enter the **Account ID** of the main account and select the **Require External ID** option. MFA is not required at this time.
   - Use the [example IAM policy](#iam-policy-and-endpoints) needed for discovery.
 
-**From the sub- (or separate) account:**
+**From the main account:**
 
 Assign a user to a role that has already been granted access as described in [Grant Access to the Role](https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_cross-account-with-roles.html#tutorial_cross-account-with-roles-2).
 
@@ -225,7 +225,7 @@ Note that some Discovery items require enabling the feature and cannot be discov
 | SNS                       | Resources --> All Resources     | sns._region_.amazonaws.com            | Topic, endpoints, attributes, subscriptions  | `sns:GetTopicAttributes`, `sns:ListTagsForResource`, `sns:ListTopics` |
 | SQS                       |  Resources --> All Resources     | sqs._region_.amazonaws.com            | Queues, tags, queue attributes | `sqs:GetQueueAttributes`, `sqs:ListQueues`, `sqs:ListQueueTags` |
 | Subnets                   | Network --> Subnets              |                                       | Subnets                                                | `ec2:DescribeSubnets` (Subnets are part of EC2)        |
-| VPCs                      | Resources --> VPC                 | vpc.aws-region.amazonaws.com            | Attributes, AZs, Auth rules, etc.                       | `ec2:DescribeVpcs` (VPCs are part of EC2)              |
+| VPCs                      | Resources --> VPC                 | ec2._region_.amazonaws.com            | Attributes, AZs, Auth rules, etc.                       | `ec2:DescribeVpcs` (VPCs are part of EC2)              |
 
 ### IAM Policy and Endpoints
 
