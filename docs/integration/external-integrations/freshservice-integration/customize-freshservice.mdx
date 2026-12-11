@@ -31,7 +31,7 @@ To get started, download the default mapping XML file and view the current mappi
 
 ### Download the `mapping.xml` File
 
-- [From the **Settings** tab of the **Configuration** page](/integration/external-integrations/freshservice-integration#find-the-settings-tab), scroll down to the **Schedule Synchronization** section and click the **Data Mapping** button to reveal the custom mapping buttons.
+- [From the **Settings** tab of the **Configuration** page](use-freshservice-integration.mdx#find-the-settings-tab), scroll down to the **Schedule Synchronization** section and click the **Data Mapping** button to reveal the custom mapping buttons.
 
 - Click the **Download Default Mapping** button to download the `mapping.xml` file. Customize the mapping between fields in Device42 and Freshservice by downloading, editing, and [reuploading](#reupload-the-mappingxml-file) the `mapping.xml` file. 
 
@@ -157,7 +157,7 @@ Some `<task>` elements in `mapping.xml` have a helper `<matching>` element for u
 
 ### Reupload the `mapping.xml` File
 
-Save the file and reupload it to Freshservice, using the **Upload Custom Mapping** button [in the **Settings** tab of the **Configuration** page](/integration/external-integrations/freshservice-integration#find-the-settings-tab).
+Save the file and reupload it to Freshservice, using the **Upload Custom Mapping** button [in the **Settings** tab of the **Configuration** page](use-freshservice-integration.mdx#find-the-settings-tab).
 
     ![Custom mapping options in the Freshservice UI](/assets/images/freshservice-integration/freshservice-custom-mapping.png)
 
@@ -585,7 +585,7 @@ You can map existing Device42 contract data to custom fields in Freshservice con
 
     ![Data Mapping Chart with custom field](/assets/images/freshservice-integration/fs-cancel-policy-mapping.png)
 
-6. Run the [sync](/integration/external-integrations/freshservice-integration#run-the-data-synchronization).
+6. Run the [sync](use-freshservice-integration.mdx#run-the-data-synchronization).
 
 ### How Do I Change an Existing Mapping to Pull From a Different Device42 Field?
 
@@ -695,7 +695,7 @@ Set the `enable` attribute to `false` on those `<task>` elements:
 
     ![Data Mapping Chart](/assets/images/freshservice-integration/upload-custom-mapping.png)
 
-5. Run a [partial sync](/integration/external-integrations/freshservice-integration#run-the-data-synchronization) to confirm that contract items are no longer being synced, or wait until the scheduled sync runs.
+5. Run a [partial sync](use-freshservice-integration.mdx#run-the-data-synchronization) to confirm that contract items are no longer being synced, or wait until the scheduled sync runs.
 
 ### Example 2: How Do I Prevent Software Imports From Syncing to Freshservice?
 
@@ -746,7 +746,7 @@ Set the `enable` attribute to `false` on those `<task>` elements:
     ```
 
 4. Save the file and reupload it to Freshservice with the [**Upload Custom Mapping** button](#reupload-the-mappingxml-file).
-5. Run a [partial sync](/integration/external-integrations/freshservice-integration#run-the-data-synchronization) to confirm that software items are no longer being synced, or wait until the scheduled sync runs.
+5. Run a [partial sync](use-freshservice-integration.mdx#run-the-data-synchronization) to confirm that software items are no longer being synced, or wait until the scheduled sync runs.
 
     - Go to **Assets > Software** in the integration app. The page is populated before you disable software imports:
 
@@ -1089,7 +1089,7 @@ inner join view_room_v1 rm on rk.room_fk = rm.room_pk
 
 </details>
 
-Save the file and [reupload it to Freshservice](#reupload-the-mappingxml-file) using the **Upload Custom Mapping** button, then run a [full sync](index.mdx#run-the-data-synchronization) to populate the new building, room, and rack assets in Freshservice.
+Save the file and [reupload it to Freshservice](#reupload-the-mappingxml-file) using the **Upload Custom Mapping** button, then run a [full sync](use-freshservice-integration.mdx#run-the-data-synchronization) to populate the new building, room, and rack assets in Freshservice.
 
 ### Example 5: How To Sync Mobile Phone Numbers From Device42 to Freshservice
 
