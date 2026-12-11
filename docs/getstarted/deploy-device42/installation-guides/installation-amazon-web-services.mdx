@@ -403,86 +403,9 @@ Each Device42 AWS offering comes with a preinstalled limited license. To use all
 An IAM policy is not needed to run Device42 on AWS. You only need one if you want to target your AWS inventory for discovery (to document your AWS deployment in Device42).
 :::
 
-To discover your AWS inventory, give Device42 read-only access to the AWS services you want to discover. This section has a summary of the permissions and a sample policy. The [AWS Autodiscovery](/auto-discovery/cloud-auto-discovery/aws-autodiscovery.mdx#iam-policy-and-endpoints) page has the current example IAM policy with the minimum permissions for each discovered service.
+To discover your AWS inventory, give Device42 read-only access to the AWS services you want to discover. The [AWS Autodiscovery](/auto-discovery/cloud-auto-discovery/aws-autodiscovery.mdx#iam-policy-and-endpoints) page has the IAM policy with the permissions for each discovered service.
 
 Because the appliance runs on EC2, you can attach the policy to an IAM role and assign the role to the instance, so that no access keys are stored in Device42. See [Credential-Free Discovery with EC2 Instance Profiles](/auto-discovery/cloud-auto-discovery/aws-autodiscovery.mdx#credential-free-discovery-with-ec2-instance-profiles).
-
-The following permissions are required to support discovery:
-
-<table><tbody><tr><td width="288"><ul><li>AmazonEC2ReadOnlyAccess</li><li>AmazonElastiCacheReadOnlyAccess</li></ul></td><td width="288"><ul><li>AmazonRDSReadOnlyAccess</li><li>AmazonS3ReadOnlyAccess</li></ul></td></tr></tbody></table>
-
-The following is a sample IAM policy (with minimum appropriate permissions) that allows Device42 to discover and inventory instances running on AWS. You can modify it, but only do so if you understand it:
-
-<details>
-  <summary>Click to expand the code block</summary>
-
-```json
-{
-    "Version": "2012-10-17",
-    "Statement": [
-        {
-            "Effect": "Allow",
-            "Action": "ec2:Describe*",
-            "Resource": "*"
-        },
-        {
-            "Effect": "Allow",
-            "Action": "elasticloadbalancing:Describe*",
-            "Resource": "*"
-        },
-        {
-            "Effect": "Allow",
-            "Action": [
-                "cloudwatch:ListMetrics",
-                "cloudwatch:GetMetricStatistics",
-                "cloudwatch:Describe*"
-            ],
-            "Resource": "*"
-        },
-        {
-            "Effect": "Allow",
-            "Action": "autoscaling:Describe*",
-            "Resource": "*"
-        },
-        {
-            "Action": [
-                "elasticache:Describe*"
-            ],
-            "Effect": "Allow",
-            "Resource": "*"
-        },
-        {
-            "Effect": "Allow",
-            "Action": [
-                "s3:ListAllMyBuckets"
-            ],
-            "Resource": "*"
-        },
-        {
-            "Action": [
-                "rds:Describe*",
-                "rds:ListTagsForResource",
-                "ec2:DescribeAccountAttributes",
-                "ec2:DescribeAvailabilityZones",
-                "ec2:DescribeSecurityGroups",
-                "ec2:DescribeVpcs"
-            ],
-            "Effect": "Allow",
-            "Resource": "*"
-        },
-        {
-            "Action": [
-                "logs:DescribeLogStreams",
-                "logs:GetLogEvents"
-            ],
-            "Effect": "Allow",
-            "Resource": "*"
-        }
-    ]
-}
-```
-
-</details>
 
 ### Security, Privacy, and Other Considerations
 
