@@ -15,7 +15,12 @@ const config = {
   url: 'https://docs.device42.com',
   baseUrl: '/',
   onBrokenLinks: 'throw',
-  onBrokenMarkdownLinks: 'throw',
+  onBrokenAnchors: 'throw',
+  markdown: {
+    hooks: {
+      onBrokenMarkdownLinks: 'throw',
+    },
+  },
 
   scripts: [
     // Docs feedback widget — submissions viewable at https://docs-feedback.ritza.co

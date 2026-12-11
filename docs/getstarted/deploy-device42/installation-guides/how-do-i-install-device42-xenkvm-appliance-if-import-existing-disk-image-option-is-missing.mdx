@@ -4,7 +4,7 @@ sidebar_position: 5
 ---
 
 :::info
-These are **special case** installation instructions for installing the Device42 appliance on Xen- or KVM-based platforms if the **Import existing disk image** option is missing. Otherwise, please refer to the Device42 [guide to Xen and KVM installation](installation-xen-or-kvm-using-virt-manager.mdx).
+These are **special case** installation instructions for installing the Device42 appliance on Xen- or KVM-based platforms if the **Import existing disk image** option is missing. Otherwise, please refer to the Device42 [guide to Xen and KVM installation](./installation-xen-or-kvm-using-virt-manager.mdx).
 :::
 
 ## Outline of Alternative Installation
@@ -12,11 +12,11 @@ These are **special case** installation instructions for installing the Device42
 1. Download the Device42 image and use bunzip2 to uncompress the image.
 2. Create a new virtual machine using the **Network Boot** option and complete the installation wizard setup. 
 3. Disable **Network (PXE)** from the Device42 virtual machine **Boot Options**.
-4. Log in to the Device42 console and web interface as described in the [Set Up the Main Appliance](installation-xen-or-kvm-using-virt-manager.mdx#set-up-the-main-appliance-and-log-in) section and later of the Virt-Manager installation page.
+4. Log in to the Device42 console and web interface as described in the [Set Up the Main Appliance](./installation-xen-or-kvm-using-virt-manager.mdx#set-up-the-main-appliance-from-the-console) section and later of the Virt-Manager installation page.
 
 ## Illustrated Installation Steps
 
-The following alternative installation steps are similar to the [standard Virt-Manager installation](installation-xen-or-kvm-using-virt-manager.mdx), except that you select the **Network Boot** option instead of importing the Device42 image and then disable the network boot. 
+The following alternative installation steps are similar to the [standard Virt-Manager installation](./installation-xen-or-kvm-using-virt-manager.mdx), except that you select the **Network Boot** option instead of importing the Device42 image and then disable the network boot. 
 
 ### Download and Uncompress with bunzip2
 
@@ -40,7 +40,7 @@ Choose **Linux** as the **OS type** and the latest Ubuntu version in the **Versi
 
 ![Choosing OS and version](/assets/images/wpid2480-Choosing_OS_and_version.png)
 
-Allocate at least 16 GB RAM and 4 vCPUs for production appliances. See [Sizing Recommendations](../sizing-recommendations.mdx) for larger environments and workloads that use ADM, RU, or storage discovery.
+Allocate at least 16 GB RAM and 4 vCPUs for production appliances. See [Sizing Recommendations](/getstarted/deploy-device42/sizing-recommendations.mdx) for larger environments and workloads that use ADM, RU, or storage discovery.
 
 ![](/assets/images/wpid2484-media_1326264722468.png)
 
@@ -60,4 +60,4 @@ Go to **Details** (1), **Boot Options** (2), uncheck **Network (PXE)**, and clic
 
 ### Complete the Setup
 
-Follow the steps outlined in the [Set Up the Main Appliance and Log In](installation-xen-or-kvm-using-virt-manager.mdx#set-up-the-main-appliance-and-log-in) section of the [Xen or KVM Using Virt-Manager - Installation](installation-xen-or-kvm-using-virt-manager.mdx) page to complete the installation of the Main Appliance. 
+Follow the steps outlined in the [Set Up the Main Appliance from the Console](./installation-xen-or-kvm-using-virt-manager.mdx#set-up-the-main-appliance-from-the-console) section of the [Xen or KVM Using Virt-Manager - Installation](./installation-xen-or-kvm-using-virt-manager.mdx) page to complete the installation of the Main Appliance. 

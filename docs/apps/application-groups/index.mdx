@@ -7,10 +7,10 @@ import useBaseUrl from '@docusaurus/useBaseUrl'
 import statusImage from '/assets/images/calculation-rules/calc-rule-execution-statuses.png'
 
 :::tip
-Affinity Groups have been renamed **Application Groups**. AppFocus Filters are now called [**Application Group Calculation Rules**](calculation-rules.mdx).
+Affinity Groups have been renamed **Application Groups**. AppFocus Filters are now called [**Application Group Calculation Rules**](./calculation-rules.mdx).
 :::
 
-Application Groups are an opinionated view of the impactful applications and their dependencies in your environment. They are configurable via [Calculation Rules](calculation-rules.mdx) (and templates). Application Groups are based on the communication patterns observed in your environment.
+Application Groups are an opinionated view of the impactful applications and their dependencies in your environment. They are configurable via [Calculation Rules](./calculation-rules.mdx) (and templates). Application Groups are based on the communication patterns observed in your environment.
 
 After discovery has been run within your environment (we recommend a 30-day minimum period), the detailed application dependency information that has been collected should now be ready to use with Application Groups.
 
@@ -24,9 +24,9 @@ You define the services critical to your use case before Application Groups are 
 Please note that you need an ADM license to use Application Groups. Email support at [support@device42.com](mailto:support@device42.com) to enable this module in your Main Appliance.
 :::
 
-Application Groups are calculated with [Calculation Rules](calculation-rules.mdx) based on [Logic Templates](calculation-rules.mdx#calculation-logic-templates), offering advanced capabilities and customizations beyond the previous reliance on pinning services as a starting point and DOQL queries. You can use a range of services, devices, and Application Components as starting points for your Application Groups. 
+Application Groups are calculated with [Calculation Rules](./calculation-rules.mdx) based on [Logic Templates](./calculation-rules.mdx#calculation-logic-templates), offering advanced capabilities and customizations beyond the previous reliance on pinning services as a starting point and DOQL queries. You can use a range of services, devices, and Application Components as starting points for your Application Groups. 
 
-See the [Calculation Rules](calculation-rules.mdx) page to learn how to create and manage Calculation Rules and Logic Templates.
+See the [Calculation Rules](./calculation-rules.mdx) page to learn how to create and manage Calculation Rules and Logic Templates.
 
 :::note
 Application Groups cannot be created or updated through **Tools > Imports/Exports (xls)**. Use Application Group Calculation Rules instead.
@@ -38,7 +38,7 @@ Application Groups cannot be created or updated through **Tools > Imports/Export
 
 Navigate to the list page under **Applications > Application Groups**.
 
-- Start by creating a new [**Calculation Rule**](calculation-rules.mdx)(1) to generate Application Group(s) and suggestions.
+- Start by creating a new [**Calculation Rule**](./calculation-rules.mdx)(1) to generate Application Group(s) and suggestions.
 
   <ThemedImage
     alt="Application Group Suggestions"
@@ -69,7 +69,7 @@ Navigate to the list page under **Applications > Application Groups**.
     }}
   />
 
-- Under the **My Application Groups** (3) tab, you can bulk manage Application Groups using options from the **Actions** menu, view the [Impact Charts](#impact-charts) of your Application Groups, and search and filter the records. You can also pin Application Groups to keep important items at the top of the list.
+- Under the **My Application Groups** (3) tab, you can bulk manage Application Groups using options from the **Actions** menu, view the [Impact Charts](#charts) of your Application Groups, and search and filter the records. You can also pin Application Groups to keep important items at the top of the list.
 
   <ThemedImage
     alt="Application Group pinning"
@@ -95,9 +95,9 @@ From the Application Group Settings page, you can:
 
 - Enable or disable Application Groups.
 - See the **Status** of Application Group calculations and the **Last Processed** date and time.
-- Create and manage Calculation Logic Templates, which allow you to define the rules and conditions regarding Application Group dependencies. You'll specify which Logic Template to use when configuring a [Calculation Rule](calculation-rules#create-a-new-calculation-rule) to generate Application Groups.
+- Create and manage Calculation Logic Templates, which allow you to define the rules and conditions regarding Application Group dependencies. You'll specify which Logic Template to use when configuring a [Calculation Rule](./calculation-rules.mdx#create-a-new-calculation-rule) to generate Application Groups.
 
-You can use the predefined **D42 Default Template** or create your own. See the [Calculation Rules](calculation-rules#calculation-logic-templates) documentation for descriptions of the Logic Template fields and how the templates fit into the ADM workflow.
+You can use the predefined **D42 Default Template** or create your own. See the [Calculation Rules](./calculation-rules.mdx#calculation-logic-templates) documentation for descriptions of the Logic Template fields and how the templates fit into the ADM workflow.
 
   <ThemedImage
     alt="Settings page"
@@ -155,7 +155,7 @@ Application Groups won't run unless they are associated with a Calculation Rule.
 
 ![Unmanaged Application Group Notification](/assets/images/application-groups/unmapped-ag-notice.png)
 
-Edit a rule or create a new rule and [select **Fixed** as the **Starting Point**](calculation-rules#starting-points). Add the orphaned resource to the rule. 
+Edit a rule or create a new rule and [select **Fixed** as the **Starting Point**](./calculation-rules.mdx#starting-points-fixed). Add the orphaned resource to the rule. 
 
 **Invalidated Application Groups**
 
@@ -216,7 +216,7 @@ Click the dependency lines in the Global View to open the Local View panel displ
 - From the Local View, click the dependency lines between services, processes, and devices to see connection-related details and statistics: **Listener IP/FQDN**, **Protocol**, **Port**, and **Net\* Average Connections** over time (if available). 
 - The dotted lines link to Application Components: the **Reason** and **What is affected** values are displayed (if available).
 
-If you don't see this historical communication metadata, make sure you have the [**Store and Display Connection Metadata** option enabled in the **Visualization** options](calculation-rules#visualization-options) of that Application Group's Calculation Rule.
+If you don't see this historical communication metadata, make sure you have the [**Store and Display Connection Metadata** option enabled in the **Visualization** options](./calculation-rules.mdx#visualization-options) of that Application Group's Calculation Rule.
 
   <ThemedImage
     alt="Chart lines"
