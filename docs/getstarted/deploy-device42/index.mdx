@@ -2,7 +2,7 @@
 title: "Deploy Device42"
 ---
 
-This page is for administrators responsible for installing and configuring Device42 in your organization. It covers the first phase of the implementation process (Deploy), which includes installing the Main Appliance, Remote Collectors, and Windows Discovery Service, and configuring the network access Device42 needs to discover your infrastructure. See [Implementation Overview](../how-is-device42-implemented.mdx) for a summary of all four phases.
+This page is for administrators responsible for installing and configuring Device42 in your organization. It covers the first phase of the implementation process (Deploy), which includes installing the Main Appliance, Remote Collectors, and Windows Discovery Service, and configuring the network access Device42 needs to discover your infrastructure. See [Implementation Overview](/getstarted/how-is-device42-implemented.mdx) for a summary of all four phases.
 
 ## Prerequisites
 
@@ -12,7 +12,7 @@ Before starting the Deploy phase, make sure you have:
 - Network admin access to open the five required ports (80, 443, 4242, 4343, 404) to the Main Appliance
 - A Windows server available for Windows Discovery Service (WDS) installation, if Windows discovery is in scope
 
-Review the [resource and deployment architecture overview](resource-and-deployment-architecture-overview.mdx), [discovery port configurations](discovery-port-configurations.mdx), [security posture and permissions](security-posture-and-high-level-permissions.mdx), and [sizing recommendations](sizing-recommendations.mdx) before continuing.
+Review the [resource and deployment architecture overview](./resource-and-deployment-architecture-overview.mdx), [discovery port configurations](./discovery-port-configurations.mdx), [security posture and permissions](./security-posture-and-high-level-permissions.mdx), and [sizing recommendations](./sizing-recommendations.mdx) before continuing.
 
 The Deploy phase contains a series of tasks, and each of these tasks requires steps to complete.
 
@@ -62,16 +62,16 @@ and other Unix-based operating systems.
 ## Review Information
 
 Before you continue:
-- Understand the [Device42 architecture](resource-and-deployment-architecture-overview.mdx).
-- See the [discovery port configurations](discovery-port-configurations.mdx) for network requirements.
-- Visit the [security posture and high-level permissions](security-posture-and-high-level-permissions.mdx) page.
-- Review the [sizing recommendations](sizing-recommendations.mdx) to ensure your environment is properly provisioned.
+- Understand the [Device42 architecture](./resource-and-deployment-architecture-overview.mdx).
+- See the [discovery port configurations](./discovery-port-configurations.mdx) for network requirements.
+- Visit the [security posture and high-level permissions](./security-posture-and-high-level-permissions.mdx) page.
+- Review the [sizing recommendations](./sizing-recommendations.mdx) to ensure your environment is properly provisioned.
 
 ## Task 1: Deploy the Main Appliance
 
 ### 1.1 Size the Main Appliance Server
 
-Device42 Main Appliance server sizing is based on the quantity of devices to be discovered. Refer to the [Component Sizing Recommendations](sizing-recommendations.mdx) to properly size your Device42 Main Appliance server.
+Device42 Main Appliance server sizing is based on the quantity of devices to be discovered. Refer to the [Component Sizing Recommendations](./sizing-recommendations.mdx) to properly size your Device42 Main Appliance server.
 
 ### 1.2 Install and Configure the Main Appliance
 
@@ -92,12 +92,12 @@ The MA can be installed on virtual environments like VCenter, Microsoft HyperV, 
 
 Select the platform-specific installation guide that matches your environment:
 
-- [VMware vCenter Server](installation-guides/installation-vcenter-server.mdx)
-- [Microsoft Hyper-V](installation-guides/installation-microsoft-hyperv.mdx)
-- [Citrix Xen Server](installation-guides/installation-citrix-xen-server.mdx)
-- [Xen or KVM](installation-guides/installation-xen-or-kvm-using-virt-manager.mdx)
-- [Amazon Web Services (AWS)](installation-guides/installation-amazon-web-services.mdx)
-- [Microsoft Azure](installation-guides/installation-microsoft-azure.mdx)
+- [VMware vCenter Server](/getstarted/deploy-device42/installation-guides/installation-vcenter-server.mdx)
+- [Microsoft Hyper-V](/getstarted/deploy-device42/installation-guides/installation-microsoft-hyperv.mdx)
+- [Citrix Xen Server](/getstarted/deploy-device42/installation-guides/installation-citrix-xen-server.mdx)
+- [Xen or KVM](/getstarted/deploy-device42/installation-guides/installation-xen-or-kvm-using-virt-manager.mdx)
+- [Amazon Web Services (AWS)](/getstarted/deploy-device42/installation-guides/installation-amazon-web-services.mdx)
+- [Microsoft Azure](/getstarted/deploy-device42/installation-guides/installation-microsoft-azure.mdx)
 
 ### 1.3 Apply Your License
 
@@ -125,13 +125,13 @@ To view a video on installing and configuring the MA, click [here](https://devic
 
 ### 2.1 Size the Remote Collectors
 
-Device42 Remote Collector server sizing is based on the quantity of workloads to be discovered. Refer to the [Sizing Recommendations table](sizing-recommendations.mdx) to properly size your Device42 Remote Collector servers.
+Device42 Remote Collector server sizing is based on the quantity of workloads to be discovered. Refer to the [Sizing Recommendations table](./sizing-recommendations.mdx) to properly size your Device42 Remote Collector servers.
 
 ### 2.2 Install and Configure the Remote Collectors
 
 The Remote Collectors can be installed on the Hypervisor of your choice. Click [here](/tools-and-utilities/index.mdx#d42-remote-collector-rc) to link to the page where you can download the RC installer.
 
-Note that while the above linked page includes an **Initial (First-Boot) Network Configuration** section for configuring the Remote Collector, we recommend you instead reference the [Remote Collector Configuration](remote-collector-rc-installation.mdx) guide.
+Note that while the above linked page includes an **Initial (First-Boot) Network Configuration** section for configuring the Remote Collector, we recommend you instead reference the [Remote Collector Configuration](./remote-collector-rc-installation.mdx) guide.
 
 :::tip
 To view a video on configuring the RCs, click [here](https://device42.wistia.com/medias/3rtti4gtgx).
@@ -141,7 +141,7 @@ To view a video on configuring the RCs, click [here](https://device42.wistia.com
 
 ### 3.1 Size the Windows Discovery Service Servers
 
-Windows Discovery Services server sizing is based on the quantity of workloads to be discovered. Refer to [Sizing Recommendations table](sizing-recommendations.mdx) to properly size your Device42 Remote Collector servers.
+Windows Discovery Services server sizing is based on the quantity of workloads to be discovered. Refer to [Sizing Recommendations table](./sizing-recommendations.mdx) to properly size your Device42 Remote Collector servers.
 
 ### 3.2 Install the Windows Discovery Service
 
@@ -174,7 +174,7 @@ Device42 autodiscovery agents are available for deployment on the following plat
 
 The agent can be downloaded from the Main Appliance and can either be run from the command line or can be scheduled using a scheduling program. Click [here](/auto-discovery/agent-based-discovery.mdx) to access the Device42 Discovery Agent main page that provides these instructions as well as additional agent information.
 
-You can also install versions of the Windows and Mac discovery agent as a service. Click [here](/getstarted/deploy-device42/windows-service-installation.mdx) for more information about the Windows Discovery Agent Service Wrapper.
+You can also install versions of the Windows and Mac discovery agent as a service. Click [here](./windows-service-installation.mdx) for more information about the Windows Discovery Agent Service Wrapper.
 
 The Windows or Linux Discovery Agent can also be leveraged in an offline mode, where it creates a log of discovered data, which is uploaded to a machine for processing, and is finally uploaded to your Device42 Main Appliance. Click [here](/auto-discovery/agent-based-offline-discovery.mdx) for more information about this option.
 

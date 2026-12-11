@@ -15,6 +15,7 @@ const config = {
   url: 'https://docs.device42.com',
   baseUrl: '/',
   onBrokenLinks: 'throw',
+  onBrokenAnchors: 'throw',
   markdown: {
     hooks: {
       onBrokenMarkdownLinks: 'throw',

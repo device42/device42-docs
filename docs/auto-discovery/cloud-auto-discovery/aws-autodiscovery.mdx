@@ -83,7 +83,7 @@ For more information, see [Best Practices for Managing AWS Access Keys](https://
 - You can also use **Add vendor metadata as** to specify the format for vendor metadata, choose an **Action for Instance not found** in subsequent discoveries, select **Device Name Format** options, and add **Tags for discovered devices**.
 - Check **Kubernetes Discovery** to discover Kubernetes clusters hosted on your cloud platform.
 - Check **Extended Summary Discovery** to discover the full breadth of resources within your AWS Environment. These resources will be displayed in the Cloud Resources section with a limited dataset. 
-- Optionally, you can set the [Service Level](index.mdx#service-level-and-object-category-options) of the job to be applied to the discovered items.
+- Optionally, you can set the [Service Level](./index.mdx#service-level-and-object-category-options) of the job to be applied to the discovered items.
 - Add object categories, tags, and a customer for discovered devices.
 - Scroll down the page to the **Advanced Features (Show)** tab and select the types of resources you want the job to discover (for example, Route53, S3, EBS, and Databases).
 
@@ -191,7 +191,7 @@ If you don't want to follow the steps above, you can either:
 
 AWS discovery records whether a Route 53 hosted zone is **Public** or **Private**. If public and private zones share a domain name, Device42 keeps them separate so their DNS records do not overwrite each other. The zone names and **AWS Route53** nameserver values remain unchanged.
 
-View the captured Zone Type on the [DNS Zones](/infrastructure-management/ipam/dns-zones) and [DNS Records](/infrastructure-management/ipam/dns-records) pages.
+View the captured Zone Type on the [DNS Zones](/infrastructure-management/ipam/dns-zones.mdx) and [DNS Records](/infrastructure-management/ipam/dns-records.mdx) pages.
 
 The Route 53 hosted zone ID is stored in the zone's vendor metadata as `d42_hosted_zone_id`.
 

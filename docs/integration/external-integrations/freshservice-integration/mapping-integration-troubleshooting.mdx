@@ -16,9 +16,9 @@ Integration problems are in two groups, and each group has a different diagnosti
 :::tip Related Freshservice integration pages
 Use the following pages for tasks outside troubleshooting:
 
-- For initial setup and installation, see [Set Up the Freshservice Integration](integration/external-integrations/freshservice-integration/index.mdx).
-- For daily usage and operations, see [Use the Freshservice Integration](integration/external-integrations/freshservice-integration/use-freshservice-integration.mdx).
-- For advanced data mapping customization, see [Customize the Freshservice Integration](integration/external-integrations/freshservice-integration/customize-freshservice.mdx).
+- For initial setup and installation, see [Set Up the Freshservice Integration](./index.mdx).
+- For daily usage and operations, see [Use the Freshservice Integration](./use-freshservice-integration.mdx).
+- For advanced data mapping customization, see [Customize the Freshservice Integration](./customize-freshservice.mdx).
 :::
 
 ## Collect the Sync Error Details
@@ -35,7 +35,7 @@ To get the log:
 6. Select a row to see the errors for that sync run.
 7. Click **Download Full Log** to get the complete log.
 
-For more information, see [View Sync History Logs](integration/external-integrations/freshservice-integration/use-freshservice-integration.mdx#view-sync-history-logs).
+For more information, see [View Sync History Logs](./use-freshservice-integration.mdx#view-sync-history-logs).
 
 ### Tasks and the Mapping File
 
@@ -45,7 +45,7 @@ Most diagnostic steps on this page use these three terms.
 
 **Mapping file.** The mapping file is an XML file that defines all the tasks. In this file, each task is a `<task>` element that contains its query and its field mappings. The integration includes a default mapping file, and you can upload a custom file. To get the file that the failed sync used, see [Find the Right Mapping File](#find-the-right-mapping-file).
 
-**DOQL.** DOQL is the Device42 query language in the task queries. It is SQL that runs against Device42 database views. To run a DOQL query, use [Standard Reports](reports/reports/standard-reports.mdx) at **Analytics > Standard Reports** in Device42.
+**DOQL.** DOQL is the Device42 query language in the task queries. It is SQL that runs against Device42 database views. To run a DOQL query, use [Standard Reports](/reports/reports/standard-reports.mdx) at **Analytics > Standard Reports** in Device42.
 
 ## Sync Job Errors
 
@@ -55,7 +55,7 @@ Only three events stop a sync:
 
 - You cancel the sync.
 - The stuck-sync detector stops the sync after two hours.
-- Device42 [deploys a new version of the Cloud Connector](integration/external-integrations/freshservice-integration/use-freshservice-integration.mdx#cancelled-syncs) while the sync runs.
+- Device42 [deploys a new version of the Cloud Connector](./use-freshservice-integration.mdx#cancelled-syncs) while the sync runs.
 
 In these three cases, the cancelled sync is correct behavior. It is not a connection failure.
 
@@ -64,11 +64,11 @@ Use the task name and the error text from the log to find your symptom in the ta
 If the log has more than one type of error, correct each type separately.
 
 :::tip Mapping customizations can cause sync errors
-If your sync errors started after a change to the mapping file, look at the field mapping reference in [Customize the Freshservice Integration](integration/external-integrations/freshservice-integration/customize-freshservice.mdx). These three topics are the most frequent causes:
+If your sync errors started after a change to the mapping file, look at the field mapping reference in [Customize the Freshservice Integration](./customize-freshservice.mdx). These three topics are the most frequent causes:
 
-- [Special fields that must not have a target header](integration/external-integrations/freshservice-integration/customize-freshservice.mdx#map-special-fields-without-a-target-header)
-- [Foreign key lookups](integration/external-integrations/freshservice-integration/customize-freshservice.mdx#use-foreign-key-lookups)
-- [Known mapping limitations](integration/external-integrations/freshservice-integration/customize-freshservice.mdx#know-the-mapping-limitations)
+- [Special fields that must not have a target header](./customize-freshservice.mdx#map-special-fields-without-a-target-header)
+- [Foreign key lookups](./customize-freshservice.mdx#use-foreign-key-lookups)
+- [Known mapping limitations](./customize-freshservice.mdx#know-the-mapping-limitations)
 :::
 
 | Symptom or log message | Go to |
@@ -93,7 +93,7 @@ The sync log can show one of these errors, where the value in parentheses is the
 
 The most frequent cause is that a different asset replaced this asset. This occurs when both assets have the same value in a matching criteria field, for example the same serial number or the same UUID.
 
-**Matching criteria** are the fields that the integration compares to decide that a Device42 asset and a Freshservice asset are the same object. If two Device42 assets hold the same value in one of these fields, both assets match the same Freshservice asset, and one overwrites the other. By default, the integration uses these [matching criteria](integration/external-integrations/freshservice-integration/use-freshservice-integration.mdx#asset-matching-logic) for devices:
+**Matching criteria** are the fields that the integration compares to decide that a Device42 asset and a Freshservice asset are the same object. If two Device42 assets hold the same value in one of these fields, both assets match the same Freshservice asset, and one overwrites the other. By default, the integration uses these [matching criteria](./use-freshservice-integration.mdx#asset-matching-logic) for devices:
 
 - Device42 ID
 - Item ID, which is the Freshservice asset identifier
@@ -273,7 +273,7 @@ Combined, these produce two `WHERE` clauses and invalid SQL.
 
 </details>
 
-Apply the change to every affected variant. Then [reupload the custom mapping file](integration/external-integrations/freshservice-integration/customize-freshservice.mdx#reupload-the-mappingxml-file) from **Configuration > Data Mapping > Upload Custom Mapping**.
+Apply the change to every affected variant. Then [reupload the custom mapping file](./customize-freshservice.mdx#reupload-the-mappingxml-file) from **Configuration > Data Mapping > Upload Custom Mapping**.
 
 ### Components Not Syncing for Custom Asset Types
 
@@ -293,7 +293,7 @@ For method 2, add the custom type name after `Computer` in the `asset-type` attr
 <target asset-type="Computer, POS Terminal"/>
 ```
 
-The components then sync to **Computer** assets and also to the custom type. [Reupload the mapping file](integration/external-integrations/freshservice-integration/customize-freshservice.mdx#reupload-the-mappingxml-file).
+The components then sync to **Computer** assets and also to the custom type. [Reupload the mapping file](./customize-freshservice.mdx#reupload-the-mappingxml-file).
 
 ### Other Sync Errors
 
@@ -409,7 +409,7 @@ To run a prepared query in Device42:
 3. From the report-type dropdown, select **DOQL Query**.
 4. Replace the sample statement in the text box with your query, then run the report.
 
-If the query has a syntax error, or if it uses a table or field that does not exist, an error message appears below the text box. For more information, see [Create a Report Using DOQL](reports/reports/standard-reports.mdx#create-a-report-using-doql).
+If the query has a syntax error, or if it uses a table or field that does not exist, an error message appears below the text box. For more information, see [Create a Report Using DOQL](/reports/reports/standard-reports.mdx#create-a-report-using-doql).
 
 Look at the output. For a large result set, export the results to an XLSX file to examine them. If you [contact support](mailto:support@device42.com) about the error, attach this file.
 
@@ -512,7 +512,7 @@ If the network connection is correct, regenerate the Instance GUID:
 
 If the new Instance GUID does not correct the connection:
 
-1. Create the Freshservice external integration again in Device42. For the steps, see [Create a Freshservice External Integration in Device42](integration/external-integrations/freshservice-integration/index.mdx#2-create-a-freshservice-external-integration-in-device42).
+1. Create the Freshservice external integration again in Device42. For the steps, see [Create a Freshservice External Integration in Device42](./index.mdx#2-create-a-freshservice-external-integration-in-device42).
 2. In the Device42 app in Freshservice, update the verification token.
 
     <ThemedImage
