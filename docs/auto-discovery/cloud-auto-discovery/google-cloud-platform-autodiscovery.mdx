@@ -127,7 +127,11 @@ sources={{
 
 ### Provide JSON Credentials
 
-Add your Google Cloud Engine JSON key to the discovery job as a secret:
+:::note
+Google Cloud organizations created on or after May 3, 2024 block service account key creation by default. If you cannot create a key, ask your organization policy administrator to allow service account key creation for the project.
+:::
+
+Add your service account JSON key to the discovery job as a secret:
 
 1. Locate and save your [Google Cloud Engine JSON key](https://cloud.google.com/iam/docs/keys-create-delete) to your local machine.
 2. Open the key in a text editor and copy its contents:

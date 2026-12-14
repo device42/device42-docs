@@ -63,8 +63,6 @@ Define a webhook endpoint in Device42 to receive the audit log events and forwar
 
 ![Generate a UUID with uuidgen](/assets/images/uuidgen.png)
 
-    ![](/assets/images/uuidgen.png)
-
 The following screenshot shows a completed webhook endpoint configuration:
 
 ![Webhook endpoint Splunk logging configuration](/assets/images/external-logging-config/webhook-endpoint-splunk-logging.png)
@@ -77,9 +75,7 @@ The following screenshot shows a completed webhook endpoint configuration:
 
 ![Webhook action settings](/assets/images/WebhookAction.png)
 
-1. Navigate to **Tools > Webhooks > Actions > Add Webhook Action**.
-2. Give the Webhook Action a name, select the categories to create webhooks for, then define whether add, delete, change, view, or login events are delivered. Alternatively, select **Process All Categories** to deliver all webhook types.
-3. Select the Webhook Action Endpoint created in the previous step. This example processes **Add**, **Delete**, and **Change** events for the Device object in Device42.
+## Search for Webhook Events in Splunk
 
 1. After webhooks have been processed and sent to Splunk, you can search for them through **Settings > Knowledge > Searches, Reports, and Alerts > New Report**.
 2. Title your report, enter search parameters, and configure any optional settings as needed. The example here uses `source="http:d42_webhooks"` as input and looks only for events caught by the HEC configured earlier.
