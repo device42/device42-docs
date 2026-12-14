@@ -8,7 +8,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl'
 
 This page is for Device42 administrators who need a comprehensive guide to discovery in Device42. Use this page as your central reference to find all available discovery types, learn how to manage and schedule discovery jobs, and navigate to detailed documentation for each discovery method.
 
-If you are new to Device42 discovery, see [Getting Started With Autodiscovery](/getstarted/getting-started-with-auto-discovery.mdx) for the recommended initial discovery sequence and setup guidance. For operational best practices on running and maintaining discovery jobs, see [Autodiscovery Best Practices](/auto-discovery/autodisc-best-practices.mdx).
+If you are new to Device42 discovery, see [Getting Started With Autodiscovery](/getstarted/getting-started-with-auto-discovery.mdx) for the recommended initial discovery sequence and setup guidance. For operational best practices on running and maintaining discovery jobs, see [Autodiscovery Best Practices](./autodisc-best-practices.mdx).
 
 Device42 offers several discovery tools, some of which are internal to Device42 while some run externally. Find the internal discovery job types under the **Discovery** menu of the Main Appliance.
 
@@ -64,7 +64,7 @@ Learn how to clone discovery jobs, run multiple jobs, and about retry behavior.
 
 The Device42 remote collector (RC) is a lightweight virtual appliance (a VM) that can be quickly deployed, for example, in places like a secure network segment. RCs can be selected to run discovery jobs by simply choosing them when creating the job. Choose the desired RC from the **Remote Collector** dropdown when initially setting up a new discovery job, or editing an existing discovery job. Most discovery jobs that can be launched from the Device42 **Discovery** menu support running from a deployed RC.
 
-For more information, see the dedicated [Remote Collector page](auto-discovery/remote-collector-rc.mdx).
+For more information, see the dedicated [Remote Collector page](./remote-collector-rc.mdx).
 
 ### Clone Discovery Jobs
 
@@ -156,14 +156,14 @@ Retries are done in Windows Discovery Service (WDS) scans. WDS retries a scan un
 
 ## Agent-Based and Offline Discovery
 
-There are special situations when using an agent for discovery makes more sense. Device42 offers optional discovery agents for many platforms. See [Device42 Agent-Based discovery](agent-based-discovery.mdx) to learn more.
+There are special situations when using an agent for discovery makes more sense. Device42 offers optional discovery agents for many platforms. See [Device42 Agent-Based discovery](./agent-based-discovery.mdx) to learn more.
 
 ### Agent-Based Offline Discovery and Upload Tool
 
 There are some edge cases where the network, or lack of network, doesn't allow communication back to the main Device42 appliance for a variety of reasons.
 
 Whether remote collectors can't be deployed or the policy simply doesn't allow it, Device42 has the solution: 
-- See [Device42 Offline Agent-based discovery](agent-based-offline-discovery.mdx)
+- See [Device42 Offline Agent-based discovery](./agent-based-offline-discovery.mdx)
 - Download the [Offline Discovery Data Processing Tool or Agent Log Upload Utility](/tools-and-utilities/index.mdx#device42-agent-log-upload-utility).
 
 ## Infrastructure and Platform Discovery
@@ -172,13 +172,13 @@ Discover hardware, cloud platforms, hypervisors, and network devices.
 
 ### Blade Systems Discovery
 
-Use SNMP discovery to collect HP and IBM Blade System (or Blade Center) chassis and blade details. See [Blade Systems Autodiscovery](auto-discovery/blade-systems-auto-discovery.mdx) for more information.
+Use SNMP discovery to collect HP and IBM Blade System (or Blade Center) chassis and blade details. See [Blade Systems Autodiscovery](./blade-systems-auto-discovery.mdx) for more information.
 
-The Cisco UCS Manager is supported as well. You can discover chassis, blade, service profile information, and more. See [Cisco UCS Cluster](cisco-ucs-auto-discovery.mdx) for more information.
+The Cisco UCS Manager is supported as well. You can discover chassis, blade, service profile information, and more. See [Cisco UCS Cluster](./cisco-ucs-auto-discovery.mdx) for more information.
 
 ### Cloud Platform Discovery
 
-Connect to Amazon AWS, Alibaba Cloud, Microsoft Azure, DigitalOcean, Google Cloud, Linode, and OpenStack from the cloud discovery under **Discovery > Cloud**. Cloud discovery details can be found on the [Cloud Platforms Autodiscovery](cloud-auto-discovery/index.mdx) page.
+Connect to Amazon AWS, Alibaba Cloud, Microsoft Azure, DigitalOcean, Google Cloud, Linode, and OpenStack from the cloud discovery under **Discovery > Cloud**. Cloud discovery details can be found on the [Cloud Platforms Autodiscovery](/auto-discovery/cloud-auto-discovery/index.mdx) page.
 
 ### DNS Discovery
 
@@ -194,19 +194,19 @@ Hypervisors, Windows, and Linux/UNIX discovery jobs can all be created under **D
 - Hyper-V hypervisors/guests are discovered as Windows machines using WinRM, and documented separately.
 
 Visit the dedicated page for each machine type:
-- [VMware and Virtual Machine discovery](virtual-machine-auto-discovery.mdx)
-- [Linux/UNIX discovery](linux-unix-server-auto-discovery.mdx)
-- [Windows and Hyper-V discoveries](/auto-discovery/windows-and-hyper-v-auto-discovery.mdx)
+- [VMware and Virtual Machine discovery](./virtual-machine-auto-discovery.mdx)
+- [Linux/UNIX discovery](./linux-unix-server-auto-discovery.mdx)
+- [Windows and Hyper-V discoveries](./windows-and-hyper-v-auto-discovery.mdx)
 
 ### IPMI Discovery
 
 Discover iLO, iDRAC, or other IPMI/BMC boards with basic hardware info and BMC IP and MAC address for a given IP range. If the server has already been discovered by OS-level discovery methods, the BMC IP and MAC address will show up in the device properties.
 
-Visit [IPMI/Redfish Autodiscovery](ipmi-auto-discovery.mdx) for details.
+Visit [IPMI/Redfish Autodiscovery](./ipmi-auto-discovery.mdx) for details.
 
 ### Midrange / Mainframe Discovery (IBM AS/400 and z/OS)
 
-Device42 supports agent-less mainframe and mid-range discovery of both the [IBM i / AS400 mid-range](ibm-i-as400.mdx) platform and the [IBM z/OS mainframe platform](z-os-ibm-mainframe.mdx).
+Device42 supports agent-less mainframe and mid-range discovery of both the [IBM i / AS400 mid-range](./ibm-i-as400.mdx) platform and the [IBM z/OS mainframe platform](./z-os-ibm-mainframe.mdx).
 
 ### Network / SNMP Discovery
 
@@ -224,13 +224,13 @@ Using SNMP v1/v2c/v3 discovery for network devices, you can automate the discove
 
 SNMP discoveries can also be used to discover many other types of devices, like power devices, UPS, ATS, and other SNMP-compatible network-connected hardware. Many environmental sensors also support SNMP discovery. 
 
-To run an SNMP v1/v2c/v3 discovery against any SNMP-compatible endpoint, see [SNMP - Network Discovery](network-auto-discovery.mdx).
+To run an SNMP v1/v2c/v3 discovery against any SNMP-compatible endpoint, see [SNMP - Network Discovery](./network-auto-discovery.mdx).
 
 ### VMware / Citrix XenServer / oVirt / Redhat Virtualization / KVM
 
 Hypervisors are discovered via the Device42 web UI under **Discovery > HyperVisors / \*nix / Windows**. Using native APIs, Device42 connects to your VMWare vCenter server(s), ESX server(s), Citrix XenServer, oVirt, or Redhat Virtualization servers and retrieves host details, inventory details, and guest VM details.
 
-See [Virtual Machine Autodiscovery](auto-discovery/virtual-machine-auto-discovery.mdx) for more information.
+See [Virtual Machine Autodiscovery](./virtual-machine-auto-discovery.mdx) for more information.
 
 ## Configuration Management and Integrations
 
@@ -248,13 +248,13 @@ To manage and integrate your configuration management data with Device42, you ca
 
 ### Use REST APIs
 
-You can automate inventory management and integrate with your own scripts or other programs using the Device42 RESTful APIs as shown in the [Create Hardware Models](how-to-videos/api-imports-add-create-hardware-models.mdx) video.
+You can automate inventory management and integrate with your own scripts or other programs using the Device42 RESTful APIs as shown in the [Create Hardware Models](/how-to-videos/api-imports-add-create-hardware-models.mdx) video.
 
 ## Ping Sweep Utility
 
 The open-source, standalone [Ping Sweep tool](/tools-and-utilities/index.mdx#d42-ping-sweep) uses Nmap in the background to run ping sweeps against the selected network(s), uploading discovered IP, MAC, and reverse DNS details via Device42's RESTful APIs. The Ping Sweep tool is written in .NET.
 
-Device42 also includes a built-in ping sweep tool under **Discovery > Ping Sweep**. See [Ping Sweep Autodiscovery](d42-ping-sweep.mdx) for instructions for the built-in and standalone tools.
+Device42 also includes a built-in ping sweep tool under **Discovery > Ping Sweep**. See [Ping Sweep Autodiscovery](./d42-ping-sweep.mdx) for instructions for the built-in and standalone tools.
 
 ## Next Steps
 

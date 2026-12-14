@@ -47,7 +47,7 @@ The **Discover all subscriptions** option should be unchecked to enable subscrip
 
 Navigate to **Subscriptions > Select your Subscription > Access Control (IAM) >  Roles > Add > Add Custom Role**. Give the custom role a name, and an optional description, then select either **Start from scratch** or **Start from JSON**.
 
-1. If using the **Start from scratch** option, manually select each permission needed for this application to access the desired resources. The permissions needed are available in the Device42 [cloud discovery](index.mdx) documentation. Select **Add permissions**, search for and select the desired permission, check the relevant box, and choose **Add**. Repeat this for any desired permissions.
+1. If using the **Start from scratch** option, manually select each permission needed for this application to access the desired resources. The permissions needed are available in the Device42 [cloud discovery](./index.mdx) documentation. Select **Add permissions**, search for and select the desired permission, check the relevant box, and choose **Add**. Repeat this for any desired permissions.
 2. If using the **Start from JSON** option, copy and paste the JSON data below to pull in the necessary permissions from the list in the Discovery section and save it as a `.json` file. Upload this file on the **Basics** page when creating the role, and the permissions will be automatically defined.
 
 <details>
@@ -166,7 +166,7 @@ Log in to the Device42 main appliance web console and navigate to **Discovery > 
 2. Repeat this process for the **Subscription ID** and **Client Secret** fields, where the **Subscription ID** and **Client Secret ID** values are entered in the respective password fields of their secret entries.
 3. The **Directory (tenant) ID** can be pasted directly into the **Tenant ID** field of the discovery job.
 
-You can set the **Service Level** of the job to be applied to the discovered items. See the [service level and object category options](index.mdx#service-level-and-object-category-options) for details.
+You can set the **Service Level** of the job to be applied to the discovered items. See the [service level and object category options](./index.mdx#service-level-and-object-category-options) for details.
 
 <ThemedImage
   alt="Add Azure credentials"

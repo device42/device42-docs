@@ -6,7 +6,7 @@ sidebar_position: 4
 import ThemedImage from '@theme/ThemedImage'
 import useBaseUrl from '@docusaurus/useBaseUrl'
 
-This page is for implementers who have completed the Deploy phase and are ready to start populating Device42 with data. It covers the second phase of the implementation process (Discover), where you configure, execute, and schedule jobs that scan your IT landscape and collect the associated data. See [Implementation Overview](/getstarted/how-is-device42-implemented.mdx) for a summary of all four phases.
+This page is for implementers who have completed the Deploy phase and are ready to start populating Device42 with data. It covers the second phase of the implementation process (Discover), where you configure, execute, and schedule jobs that scan your IT landscape and collect the associated data. See [Implementation Overview](./how-is-device42-implemented.mdx) for a summary of all four phases.
 
 ## Prerequisites
 
@@ -137,7 +137,7 @@ Device42 strongly recommends you run your first discovery jobs in the order list
 | 6 | Storage | Discovers Storage Arrays for on premise storage solutions, using the appropriate API for the vendors required. Detailed information of Controllers, LUNs, Storage Pools and Disks in use. Connected to the appropriate hypervisors and file servers with a breakdown of usage. Use [this document](/auto-discovery/storage-arrays-autodiscovery/index.mdx) to help get you started. |
 | 7 | Certificate | Scans and discovers SSL certificates across your network. It gathers information about the certificates and alerts you before they expire. Use [this document](/infrastructure-management/certificate-management.mdx) to help get you started. |
 | 8 | Warranty Sync | Syncs with vendors like Dell, IBM, Lenovo, and Meraki to pull in warranty information for discovered devices using their service tags and serial numbers. This helps in tracking device warranties and managing end-of-life replacements. Use [this document](/auto-discovery/warranty-autodiscovery.mdx) to help get you started. |
-| 9 | UCS/Load Balancer | Discovers Cisco Unified Computing System (UCS) and Application Centric Infrastructure (ACI) environments, as well as load balancers like F5. It collects detailed configuration and performance data. Use [this document](/auto-discovery/load-balancer-f5-autodiscovery/#load-balancer-discovery) to help get you started. |
+| 9 | UCS/Load Balancer | Discovers Cisco Unified Computing System (UCS) and Application Centric Infrastructure (ACI) environments, as well as load balancers like F5. It collects detailed configuration and performance data. Use [this document](/auto-discovery/load-balancer-f5-autodiscovery.mdx#load-balancer-discovery) to help get you started. |
 
 ### 2.1 Create SNMP Discovery Jobs
 
@@ -739,4 +739,4 @@ You may access the [Device42 Support page](https://support.device42.com) where y
 
 ## Next Steps
 
-Once you have completed the Discover phase checklist above, continue to the [Data Validation](/getstarted/data-validation.mdx) phase.
+Once you have completed the Discover phase checklist above, continue to the [Data Validation](./data-validation.mdx) phase.
