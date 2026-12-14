@@ -269,7 +269,7 @@ The following two files will be created by the command you just ran:
 
 Save a copy of the `id_rsa` file (your private key) on your local machine so you can browse to it and upload it to Device42.
 
-Use `ssh-copy-id` to copy the public key to your target host(s): 
+Use `ssh-copy-id` to copy the newly generated public key to your target host(s): 
 
 ```bash
 ssh-copy-id -i $HOME/.ssh/id_rsa.pub discovery_user@discoverytarget.device42.com
