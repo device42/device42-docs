@@ -6,7 +6,7 @@ sidebar_position: 7
 import ThemedImage from '@theme/ThemedImage'
 import useBaseUrl from '@docusaurus/useBaseUrl'
 
-This article will guide you through getting started with Device42 using existing data in .xls format. This includes any data you already have in a spreadsheet, and data that you exported from other systems like Rackmonkey. If the data exists in a spreadsheet, or if you have a way of getting your data into a spreadsheet, then the Device42 import feature makes it easy for you to import.
+This article will guide you through getting started with Device42 using existing data in .xls format. This includes any data you already have in a spreadsheet, and data that you exported from other systems like [RackMonkey](/tools-and-utilities/index.mdx#rackmonkey). If the data exists in a spreadsheet, or if you have a way of getting your data into a spreadsheet, then the Device42 import feature makes it easy for you to import.
 
 Note that the **import** and **auto discovery** features are complementary, not alternatives. That is, you can still enable auto discovery before or after importing data from a spreadsheet. Device42 will correlate the data appropriately.
 
@@ -94,7 +94,7 @@ Name = hardware model name is required. Type, size (u size)\*, and manufacturer 
 ![Step 5 - Adding Devices](/assets/images/apidevices.png)
 
 Sample file: _Create or update devices_.  
-Name = hardware model name is required.
+Name = device name is required.
 
 1. Enter your information, save file
 2. On the Import Page, click Browse File (selecting the file saved in step 1)
@@ -132,10 +132,10 @@ Type = asset type is required. Patch panel models must be created manually, this
 ![Adding Assets to Racks](/assets/images/apiassetsupdate.png)
 
 Sample file: _Modify assets_.  
-rack\_id, start\_at (starting U location, specify or us "Auto"), size (U size), and asset\_id are required. All other parameters are optional. Optional parameters can be removed from the file.
+rack\_id, start\_at (starting U location, specify or use "Auto"), size (U size), and asset\_id are required. All other parameters are optional. Optional parameters can be removed from the file.
 
-- Rack ID's can be found by exporting rack info: Tools | Export > Rack
-- Asset ID's can be found by exporting /assets: Tools | Export > Asset
+- Rack IDs can be found by exporting rack info: Tools | Export > Rack
+- Asset IDs can be found by exporting /assets: Tools | Export > Asset
 
 1. Enter your information, save file
 2. On the Import Page, click Browse (selecting the file saved in step 1)
