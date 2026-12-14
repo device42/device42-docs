@@ -47,6 +47,9 @@
       "last 1 safari version"
     ]
   },
+  "resolutions": {
+    "image-size": "2.1.0"
+  },
   "engines": {
     "node": ">=20.0"
   }
