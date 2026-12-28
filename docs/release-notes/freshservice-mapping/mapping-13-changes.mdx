@@ -1,0 +1,64 @@
+---
+title: "Changes in Version 13.0 (CC 5.8.0)"
+sidebar_position: 1
+---
+
+The following changes to the `mapping.xml` file are part of the Cloud Connector 5.8.0 release (CC 5.8.0).
+
+If you are using a custom `mapping.xml` file, you need to manually apply these updates. See [Manage Customization with Newer Releases](/integration/external-integrations/freshservice-integration/customize-freshservice.mdx#manage-customization-with-newer-releases).
+
+## Devices Tasks
+
+In the DOQL v2 `Devices` tasks for Device42 19.04.00 and later, three `<field>` elements under `<mapping>` with `target-header="Azure LB"` had `target-type` changed from `"string"` to `"dropdown"`, and their `min-length="1"` and `max-length="255"` attributes were removed:
+
+- `resource="provisioning_state"`, `target="cd_provisioning_state"` (`target-description="Provisioning State"`)
+- `resource="sku_name"`, `target="cd_sku_name"` (`target-description="SKU Name"`)
+- `resource="sku_tier"`, `target="sku_tier"` (`target-description="SKU Tier"`)
+
+The change applies to these tasks:
+
+```xml
+<task enable="true" name="Devices" type="asset" description="Copy Servers from Device42 to Freshservice using DOQL v2" d42_min_version="19.08.00">
+<task enable="true" name="Devices" type="asset" description="Copy Servers from Device42 to Freshservice using DOQL v2" d42_max_version="19.07.99" d42_min_version="19.04.00">
+```
+
+The field elements were changed from:
+
+<details>
+  <summary>Click to expand the code block</summary>
+
+```xml
+<field resource="provisioning_state" source-type="string" target="cd_provisioning_state" target-type="string"
+       target-header="Azure LB" min-length="1" max-length="255" resource-description="Azure resource provisioning state" resource-description-manual="true" target-description="Provisioning State"/>
+<field resource="sku_name" source-type="string" target="cd_sku_name" target-type="string"
+       target-header="Azure LB" min-length="1" max-length="255" resource-description="Azure SKU name" resource-description-manual="true" target-description="SKU Name"/>
+<field resource="sku_tier" source-type="string" target="sku_tier" target-type="string"
+       target-header="Azure LB" min-length="1" max-length="255" resource-description="Azure SKU pricing tier" resource-description-manual="true" target-description="SKU Tier"/>
+```
+
+</details>
+
+To the following:
+
+<details>
+  <summary>Click to expand the code block</summary>
+
+```xml
+<field resource="provisioning_state" source-type="string" target="cd_provisioning_state" target-type="dropdown"
+       target-header="Azure LB" resource-description="Azure resource provisioning state" resource-description-manual="true" target-description="Provisioning State"/>
+<field resource="sku_name" source-type="string" target="cd_sku_name" target-type="dropdown"
+       target-header="Azure LB" resource-description="Azure SKU name" resource-description-manual="true" target-description="SKU Name"/>
+<field resource="sku_tier" source-type="string" target="sku_tier" target-type="dropdown"
+       target-header="Azure LB" resource-description="Azure SKU pricing tier" resource-description-manual="true" target-description="SKU Tier"/>
+```
+
+</details>
+
+## New Tasks
+
+Two tasks were added for Device42 19.07.00 and later. The `Application Users` task creates application users from SaaS Software In Use. The delete task deletes application users from Freshservice that do not exist in Device42.
+
+```xml
+<task enable="true" name="Application Users" description="Create application users from SaaS Software In Use" type="application_user" d42_min_version="19.07.00">
+<task enable="true" description="Delete application users from Freshservice that do not exist in Device42" type="application_user" d42_min_version="19.07.00">
+```
