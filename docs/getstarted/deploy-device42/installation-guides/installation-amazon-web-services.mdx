@@ -9,10 +9,10 @@ import loginImg from '/assets/images/installation-amazon-web-services/login-appl
 
 This page shows administrators how to deploy Device42 on Amazon Web Services (AWS). It covers the installation and the administration tasks that are specific to AWS.
 
-A Device42 deployment on AWS has two EC2 instances (virtual machines):
+A Device42 deployment on AWS has two EC2 instances (virtual machines). You need both, and you install them in this order:
 
-- **Main Appliance (MA):** Runs Device42 and stores your data.
-- **Remote Collector (RC):** Runs the discovery jobs and sends the data to the MA.
+1. **[Main Appliance (MA)](#install-the-main-appliance):** Runs Device42 and stores your data.
+2. **[Remote Collector (RC)](#install-the-remote-collector):** Runs the discovery jobs and sends the data to the MA.
 
 A security group, which is the AWS firewall, controls who can connect to each instance.
 
@@ -26,39 +26,31 @@ The MA has three interfaces, and each one uses a different port:
 
 ## Installation Overview
 
-You launch each instance from an Amazon Machine Image (AMI), which is the template that AWS copies to create a new EC2 instance. You can get the Device42 AMI in two ways:
+You install both instances from the AWS Marketplace. The installation has seven stages.
 
-- **AWS Marketplace:** Subscribe to a Device42 listing and launch the instance from the Marketplace. Use this option for most deployments. You don't need a support ticket, and the launch page sets up the Device42 ports for you. See [Deploy Device42 From the AWS Marketplace](#deploy-device42-from-the-aws-marketplace).
-- **Shared AMI:** Ask Device42 Support to share the Device42 AMI with your AWS account, then launch it from the EC2 console. Use this option if you can't use the AWS Marketplace. See [Deploy Device42 From a Shared AMI](#deploy-device42-from-a-shared-ami).
+**Prepare**
 
-An installation from the AWS Marketplace has seven stages:
+1. [Create a key pair](#create-a-key-pair) in the EC2 console, so that you can connect to both instances over SSH.
 
-1. [Create a key pair](#generate-a-new-aws-key-pair-for-ssh-access) in the EC2 console, so that you can connect to the appliance over SSH.
-2. [Subscribe](#subscribe-to-the-device42-listing) to the Device42 listing on the AWS Marketplace, so that your account can use the Device42 AMI.
-3. [Launch the instance](#configure-instance-and-communication-settings) and set who can connect to it.
-4. [Connect over SSH](#connect-to-the-instance-over-ssh) to confirm that the appliance is running.
-5. Log in to the [web UI](#log-in-to-the-web-ui) and the [Appliance Manager](#appliance-manager-access-aws-marketplace-installation) with the instance ID as the first password.
+**Install the Main Appliance**
+
+2. [Subscribe](#subscribe-to-the-device42-listing) to the Device42 listing on the AWS Marketplace.
+3. [Launch the MA](#launch-the-main-appliance) and set who can connect to it.
+4. [Connect over SSH](#connect-to-the-main-appliance-over-ssh) to confirm that the MA is running.
+5. Log in to the [web UI](#log-in-to-the-web-ui) and the [Appliance Manager](#log-in-to-the-appliance-manager) with the instance ID as the first password.
 6. [Check the license](#check-the-license), then [set the time zone and update the appliance](#set-the-time-zone-and-update-the-appliance).
-7. [Deploy a Remote Collector](#deploy-the-remote-collector-on-aws) and register it with the MA.
+
+**Install the Remote Collector**
+
+7. [Launch the RC](#launch-the-remote-collector) and [register it with the MA](#register-the-remote-collector-with-the-main-appliance).
 
 ![Device42 AWS Marketplace deployment process](/assets/images/installation-amazon-web-services/aws-deployment-process.svg)
 
 For a first working deployment, you can skip the SSH check in stage 4, the Appliance Manager login in stage 5, and stage 6. Do them after the Remote Collector is connected.
 
-## Deploy Device42 From the AWS Marketplace
+If your organization can't use the AWS Marketplace, see [Install Without the AWS Marketplace](#install-without-the-aws-marketplace).
 
-A Marketplace deployment uses the following logins:
-
-| Login                           | Address                               | Username   | Password or key                               |
-|---------------------------------|---------------------------------------|------------|-----------------------------------------------|
-| MA appliance console (SSH)      | `Device42_AWS_address`, port `404`    | `device42` | The private key of your EC2 key pair          |
-| Device42 web UI                 | `https://Device42_AWS_address`        | `admin`    | The AWS instance ID, until you change it      |
-| Appliance Manager               | `https://Device42_AWS_address:4343`   | `d42admin` | The AWS instance ID, until you change it      |
-| RC appliance console (SSH)      | `RC_AWS_address`, port `22`           | `client`   | The private key of your EC2 key pair          |
-
-`Device42_AWS_address` is the DNS name or IP address of the MA instance, and `RC_AWS_address` is that of the RC instance. You get both from the EC2 console after launch. The `admin` and `d42admin` accounts are separate, and each one has its own password.
-
-### Generate a New AWS Key Pair for SSH Access
+## Create a Key Pair
 
 You need an EC2 key pair in the region where you launch Device42. The key pair is the only way to log in to the appliance console over SSH. If you already have a key pair in that region, skip this section.
 
@@ -82,6 +74,19 @@ chmod 400 your-key-pair.pem
 
 To use the key with PuTTY on Windows, see the AWS article on [connecting to your Linux instance using PuTTY](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-linux-inst-from-windows.html).
 
+## Install the Main Appliance
+
+An installation from the AWS Marketplace uses the following logins:
+
+| Login                           | Address                               | Username   | Password or key                               |
+|---------------------------------|---------------------------------------|------------|-----------------------------------------------|
+| MA appliance console (SSH)      | `Device42_AWS_address`, port `404`    | `device42` | The private key of your EC2 key pair          |
+| Device42 web UI                 | `https://Device42_AWS_address`        | `admin`    | The AWS instance ID, until you change it      |
+| Appliance Manager               | `https://Device42_AWS_address:4343`   | `d42admin` | The AWS instance ID, until you change it      |
+| RC appliance console (SSH)      | `RC_AWS_address`, port `22`           | `client`   | The private key of your EC2 key pair          |
+
+`Device42_AWS_address` is the DNS name or IP address of the MA instance, and `RC_AWS_address` is that of the RC instance. You get both from the EC2 console after launch. The `admin` and `d42admin` accounts are separate, and each one has its own password.
+
 ### Subscribe to the Device42 Listing
 
 Before you can launch the Device42 AMI, subscribe to the listing with your AWS account.
@@ -95,7 +100,7 @@ Before you can launch the Device42 AMI, subscribe to the listing with your AWS a
 
 The **Purchase confirmation** page shows the agreement details when the subscription is active.
 
-### Configure Instance and Communication Settings
+### Launch the Main Appliance
 
 In this stage you launch the instance. You select its region and network, its size, and the addresses that can connect to it.
 
@@ -157,7 +162,7 @@ You launch from the Marketplace launch page, which opens from the **Purchase con
 
 The page displays the **Instance ID** of the new instance and a **View instance on EC2** link.
 
-### Connect to the Instance Over SSH
+### Connect to the Main Appliance Over SSH
 
 Get the instance details from the EC2 console, then connect from your computer to the appliance console over SSH. The SSH connection in step 3 is an optional check. It confirms that the appliance is running and that your key pair works. You need the values from step 2 for the next stages.
 
@@ -206,7 +211,7 @@ The web UI is where you use Device42. Log in to confirm that the application is 
 
 3. Change the `admin` password to something more secure as soon as you log in. Go to **Tools > Admins & Permissions > Administrators**, click **admin**, click **Edit**, and use the password form link in the **Password** section.
 
-### Appliance Manager Access: AWS Marketplace Installation
+### Log In to the Appliance Manager
 
 Use the Device42 Appliance Manager (AM) for maintenance, such as software updates, backups and restores, and certificate management. You don't need the AM to deploy the Remote Collector, so you can do this stage later. Don't wait long, because the AM keeps its first password until you change it.
 
@@ -289,9 +294,9 @@ An update uses all three interfaces of the MA. You check the version in the web 
 
     ![Update Software page in the Appliance Manager](/assets/images/installation-amazon-web-services/am-update-software.png)
 
-6. Connect to the appliance console over SSH (see [Connect to the Instance Over SSH](#connect-to-the-instance-over-ssh)) and select option **a** to apply the update.
+6. Connect to the appliance console over SSH (see [Connect to the Main Appliance Over SSH](#connect-to-the-main-appliance-over-ssh)) and select option **a** to apply the update.
 
-## Deploy the Remote Collector on AWS
+## Install the Remote Collector
 
 Remote Collectors run the discovery jobs and send the data to the MA over HTTPS (port `443`). Device42 requires at least one RC for each deployment, and recommends one RC for every 1,000 workloads. Put each RC in the network that it discovers. See [Remote Collector](/auto-discovery/remote-collector-rc.mdx) for more information.
 
@@ -300,7 +305,7 @@ Deploy the RC after the MA is running, because you register the RC with the MA. 
 ### Launch the Remote Collector
 
 1. Subscribe to the [Device42 Remote Collector](https://aws.amazon.com/marketplace/pp/prodview-hipqb6dbhi2si) listing in the same way as for the MA. See [Subscribe to the Device42 Listing](#subscribe-to-the-device42-listing). The **Contract total** is $0.00.
-2. Launch the instance in the same way as the MA. See [Configure Instance and Communication Settings](#configure-instance-and-communication-settings). The following settings are different:
+2. Launch the instance in the same way as the MA. See [Launch the Main Appliance](#launch-the-main-appliance). The following settings are different:
 
     - **Instance type:** The vendor-recommended type is `t3.large` (2 vCPUs and 8 GB of memory).
     - **Security group:** The RC uses port `22` for SSH. Allow it only from your administrative addresses.
@@ -314,8 +319,6 @@ Deploy the RC after the MA is running, because you register the RC with the MA. 
     4. Click **Add rule** and select **HTTPS** as the **Type**.
     5. For the **Source**, select **Custom** and enter the security group of the RC or the private IP address of the RC (for example, `172.31.10.25/32`). For an on-premises RC, enter the public IP address that your on-premises network uses to reach AWS.
     6. Click **Save rules**.
-
-If you can't use the AWS Marketplace, open a ticket on the [Device42 Support page](https://support.device42.com) to request the RC as a shared AMI. Include the AWS region for the deployment and your AWS account number.
 
 ### Register the Remote Collector With the Main Appliance
 
@@ -349,26 +352,6 @@ style={{ width: '90%' }}
 
 For the other RC console settings, such as NTP and the time zone, see [Remote Collector Installation](/getstarted/deploy-device42/remote-collector-rc-installation.mdx).
 
-## Deploy Device42 From a Shared AMI
-
-Use this option if you can't use the AWS Marketplace, or to deploy from an AMI that Device42 Support shares with your AWS account.
-
-### Prerequisites
-
-Before you begin:
-
-1. Open a ticket on the [Device42 Support page](https://support.device42.com) requesting access to the Device42 AMI. Include the AWS region for Device42 deployment and the AWS account number.
-2. After Device42 Support has granted you access to the Device42 AMI, navigate to your EC2 Dashboard and launch a new instance.
-3. Select **My AMIs**, choose **Shared with Me**, and deploy your appliance. Device42 recommends `t3.xlarge` as the instance size.
-4. After the instance starts, follow the steps from [Connect to the Instance Over SSH](#connect-to-the-instance-over-ssh) onward. The Appliance Manager login is different for this installation type.
-
-### Appliance Manager Access: Manual Installation
-
-For manual (image-based) AWS installations, you can log in to the AM using the default Device42 credentials:
-
-- Username: `d42admin`
-- Password: `default`
-
 ## Next Steps
 
 After the Remote Collector is connected, set up the following:
@@ -384,7 +367,27 @@ After the Remote Collector is connected, set up the following:
 
 ## Reference
 
-This section has the cost, permission, and security details for Device42 on AWS.
+This section has the cost, permission, and security details for Device42 on AWS, and the alternative to the AWS Marketplace.
+
+### Install Without the AWS Marketplace
+
+If you can't use the AWS Marketplace, Device42 Support can share the Amazon Machine Images (AMIs) for the MA and the RC with your AWS account. You then launch the instances from the EC2 console.
+
+:::note
+Use the AWS Marketplace if you can. The steps for a shared AMI can be different from the steps in this section. When you open the ticket, ask Device42 Support to confirm the current installation steps and the first login details for the web UI, the Appliance Manager, and SSH.
+:::
+
+1. Open a ticket on the [Device42 Support page](https://support.device42.com) to request access to the MA and RC AMIs. Include the AWS region for the deployment and your AWS account number.
+2. When Device42 Support confirms the access, open the EC2 console in that region and launch a new instance.
+3. Select **My AMIs**, choose **Shared with me**, and select the Device42 AMI.
+
+The rest of the installation is the same as on this page, except for the following differences:
+
+| Setting | AWS Marketplace | Shared AMI |
+|---|---|---|
+| Instance type | Set by default | Select `t3.xlarge` for the MA and `t3.large` for the RC |
+| Security group | The launch page fills in the rules | Add the inbound rules yourself: ports `404`, `443`, `4242`, and `4343` for the MA, and port `22` for the RC |
+| First Appliance Manager login | `d42admin` and the instance ID | `d42admin` and `default` |
 
 ### Costs and Licensing
 
