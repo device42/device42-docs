@@ -46,15 +46,22 @@ You can add an ICMP Inbound Allowed rule to ping your Device42 instance.
 
 ![ICMP inbound rule settings in Azure](/assets/images/WEB-316_Az-Install-ICMP-page.png)
 
-You should also be able to access the web GUI by navigating to the public IP address. Make sure your network security groups allow the following inbound ports:
+You should also be able to access the web GUI by navigating to the public IP address of the VM, or to its private IP address if you removed the public one. Make sure your network security groups allow the following inbound ports:
 
 - **404 (not 22):** SSH access
 - **443:** Web GUI and API access
+- **4242:** Redirects to the Appliance Manager on port `4343`
 - **4343:** Appliance manager SSL port
 
 :::warning
 The deployment creates a public IP by default. Restrict the inbound rules for ports `404`, `443`, `4242`, and `4343` to your administrators' address range, and use a VPN or a private IP for production.
 :::
+
+If you can reach the VM over a private network, you can [dissociate the public IP](https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/remove-public-ip-address-vm) from the VM's network interface. Before you do this, check the following:
+- You can connect to the VM through its private IP address.
+- The VM has another outbound route, such as a NAT gateway, if it needs internet access. Dissociating the public IP can remove the VM's access to the internet.
+
+Dissociating the public IP doesn't delete the public IP resource. Delete the resource if you no longer need it, as Azure can continue to charge for it.
 
 You change the default passwords in the [Device42 Configuration](#device42-configuration) section below.
 
@@ -74,11 +81,11 @@ Use the value of  **vmId** as a password with the following default account user
 
 ![The vmId value in the az vm show output](/assets/images/WEB-316_Az-Install-Az-shell-2.png)
 
-Change the default passwords for all three accounts:
+Change the default passwords for all three accounts. In the URLs below, replace `<vm-ip>` with the public or private IP address of the VM:
 
 - Change the **device42** console user password to something of your own choosing from the console.
-- Log in to the web UI at `https://<public-ip>` as `admin` and change its password.
-- Log in to the Appliance Manager at `https://<public-ip>:4343` as `d42admin` and change its password.
+- Log in to the web UI at `https://<vm-ip>` as `admin` and change its password.
+- Log in to the Appliance Manager at `https://<vm-ip>:4343` as `d42admin` and change its password.
 
 [Set the time zone and configure NTP](/administration/setting-time-zone-and-ntp.mdx) to ensure autodiscovery scheduling and log history work correctly.
 
