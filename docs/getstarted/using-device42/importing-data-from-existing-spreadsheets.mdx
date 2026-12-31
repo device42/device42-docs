@@ -68,7 +68,7 @@ Name = room name, and building name are both required
 ![Step 3 - Adding Racks](/assets/images/apiracks2.png)
 
 Sample file: _Create Racks_.  
-Name = rack name, size (u size), and room name are all required
+Name = rack name and size (u size) are both required. Include the room name to place the rack in a room.
 
 1. Enter your information, save file
 2. On the Import Page, click Browse (selecting the file saved in step 1)
@@ -106,7 +106,7 @@ Name = device name is required.
 ![Step 6 - Adding Devices to Racks](/assets/images/apidevrack.png)
 
 Sample file: _Add devices to racks_.  
-Device = device name and start\_at are required. Start\_at = starting U location of the device. Use "auto" to automatically mount the device in the next available slot.
+Device = device name, rack = rack name (or rack\_id), and start\_at are required. Start\_at = starting U location of the device. Use "auto" to automatically mount the device in the next available slot.
 
 1. Enter your information, save file
 2. On the Import Page, click Browse (selecting the file saved in step 1)
@@ -134,8 +134,8 @@ Type = asset type is required. Patch panel models must be created manually, this
 Sample file: _Modify assets_.  
 rack\_id, start\_at (starting U location, specify or use "Auto"), size (U size), and asset\_id are required. All other parameters are optional. Optional parameters can be removed from the file.
 
-- Rack IDs can be found by exporting rack info: Tools | Export > Rack
-- Asset IDs can be found by exporting asset info: Tools | Export > Asset
+- Rack IDs can be found by exporting rack info from **Tools > Exports (CSV)**
+- Asset IDs can be found by exporting asset info from **Tools > Exports (CSV)**
 
 1. Enter your information, save file
 2. On the Import Page, click Browse (selecting the file saved in step 1)

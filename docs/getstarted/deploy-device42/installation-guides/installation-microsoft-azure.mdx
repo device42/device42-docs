@@ -54,8 +54,14 @@ You should also be able to access the web GUI by navigating to the public IP add
 - **4343:** Appliance manager SSL port
 
 :::warning
-The deployment creates a public IP by default. Restrict the inbound rules for ports `404`, `443`, `4242`, and `4343` to your administrators' address range, and use a VPN or a private IP for production. If you can reach the VM over a private network, you can remove the public IP by dissociating it from the VM's network interface.
+The deployment creates a public IP by default. Restrict the inbound rules for ports `404`, `443`, `4242`, and `4343` to your administrators' address range, and use a VPN or a private IP for production.
 :::
+
+If you can reach the VM over a private network, you can [dissociate the public IP](https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/remove-public-ip-address-vm) from the VM's network interface. Before you do this, check the following:
+- You can connect to the VM through its private IP address.
+- The VM has another outbound route, such as a NAT gateway, if it needs internet access. Dissociating the public IP can remove the VM's access to the internet.
+
+Dissociating the public IP doesn't delete the public IP resource. Delete the resource if you no longer need it, as Azure can continue to charge for it.
 
 You change the default passwords in the [Device42 Configuration](#device42-configuration) section below.
 
